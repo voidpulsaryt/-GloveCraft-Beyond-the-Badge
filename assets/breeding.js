@@ -51,11 +51,21 @@ function partners(i){
   o.innerHTML=`<h3>Who ${esc(by[i].name)} can breed with</h3><p>${i==='ditto'?'':'Ditto always works. '}${L.length?`${L.length.toLocaleString('en-US')} ${i==='ditto'?'Pokémon work':'other Pokémon and its own kind can work'}${have.length?`, and you’ve caught ${have.length} of them`:''}.`:'Nothing else does.'}</p><div class="mates">${i==='ditto'?'':btn(by.ditto)}${S.map(btn).join('')}</div>${R.length>S.length?`<p><button id="bm" class="quiet">Show all ${R.length.toLocaleString('en-US')}</button></p>`:''}`;
   o.dataset.of=i;if($('bm'))$('bm').onclick=()=>{all=true;partners(i)};
 }
+// Goes through your party and PC, and finds babies you don't have yet
+async function ideas(){
+  const o=$('bi');if(!BTB.signedIn()){o.innerHTML='<p><a href="me">Sign in with the game</a>, and this looks through your party and PC for eggs that would fill gaps in your Pokédex.</p>';return}
+  let me,pc;try{[me,pc]=await Promise.all([BTB.me(),BTB.pc().catch(()=>[])])}catch{o.innerHTML='<p>The server isn’t answering right now, so your Pokémon can’t be checked.</p>';return}if(!me?.profile){o.innerHTML='<p>Join the server once, and this fills in.</p>';return}
+  const mine=[...(me.profile.team||[]).map(m=>({...m,g:(m.gender||'')[0]==='g'?'':(m.gender||'')[0],box:'your party'})),...pc.flatMap(b=>b.mons.map(m=>({...m,box:b.name})))].filter(m=>B[m.id]),have=new Set([...(me.profile.caught||[]),...mine.map(m=>m.id)]);
+  const sex=m=>{const f=B[m.id].f;return f<0?'':f===0?'m':f===100?'f':m.g||'?'},dit=mine.find(m=>m.id==='ditto'),best=[...mine].sort((a,b)=>b.iv-a.iv),R=new Map();
+  for(const m of best){if(m.id==='ditto'||never(m.id))continue;for(const k of kids(m.id)){if(have.has(k)||R.get(k)?.sure)continue;const g=sex(m);let p=null,sure=true;if(g==='f'||g==='?'){p=best.find(x=>x!==m&&x.id!=='ditto'&&!never(x.id)&&'m?'.includes(sex(x)||'-')&&B[x.id].g.some(q=>B[m.id].g.includes(q)));sure=!!p&&g==='f'&&sex(p)==='m'}if((!p||!sure)&&dit){p=dit;sure=true}if(p&&(!R.has(k)||sure))R.set(k,{m,p,sure})}}
+  const L=[...R].sort((a,b)=>b[1].sure-a[1].sure||by[a[0]].name.localeCompare(by[b[0]].name)),nm=m=>`${esc(m.nick?`${m.nick} the ${by[m.id].name}`:by[m.id].name)} (${esc(m.box)})`;
+  o.innerHTML=L.length?`<p>You could hatch <b>${L.length}</b> kind${L.length===1?'':'s'} you don’t have yet.</p><ul class="ideas">${L.slice(0,30).map(([k,r])=>`<li><b>${link(k)}</b>${nm(r.m)} with ${nm(r.p)}<small>${mins(B[k].c)} to hatch${r.sure?'':'. Check that you have one of each gender'}</small></li>`).join('')}</ul>${L.length>30?`<p>And ${L.length-30} more.</p>`:''}`:`<p>${mine.length?`No new babies from what you have${dit?'':'. A Ditto would open up a lot more, because it breeds with almost anything'}.`:'Your party and PC are empty.'}</p>`;
+}
 const find=v=>{v=v.trim().toLowerCase();return v?D.find(p=>p.name.toLowerCase()===v||p.id===v)?.id:null};
 Promise.all(['pokedex','breed','moves'].map(f=>fetch(`data/${f}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([d,b,m])=>{
   D=d;B=b;V=m;d.forEach(p=>by[p.id]=p);$('names').innerHTML=d.map(p=>`<option value="${esc(p.name)}">`).join('');
   const q=new URLSearchParams(location.search);for(const[k,i]of[['a','ba'],['b','bb']]){const p=by[q.get(k)];if(p)$(i).value=p.name}
-  draw();
+  draw();ideas();
 }).catch(()=>{$('bo').innerHTML='<p>The breeding data didn’t load. Refresh the page to try again.</p>'});
 for(const i of['ba','bb'])$(i).addEventListener('input',()=>{all=false;if(D.length)draw()});
 $('bs').onclick=()=>{$('ba').value=$('bb').value='';draw();$('ba').focus()};

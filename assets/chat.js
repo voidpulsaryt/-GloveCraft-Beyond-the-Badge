@@ -16,7 +16,7 @@ let stick=true;const note=t=>{const n=box.querySelector('.saynote');if(n)n.textC
 function show(s,h){if(state===s)return;state=s;box.innerHTML=h;L=[];last=0}
 function draw(more){
   const s=box.querySelector('.said');let day='';
-  s.innerHTML=L.map(l=>{const d=new Date(l.time).toDateString(),q=d!==day&&day?`<p class="day">${esc(new Date(l.time).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))}</p>`:'';day=d;const me=you&&new RegExp('(^|\\W)'+you.replace(/\W/g,'')+'(\\W|$)','i').test(l.text)&&l.who!==you;return`${q}<p class="${l.who===you?'own':me?'ping':''}"><b style="color:${hue(l.who)}">${esc(l.who)}</b>${l.site?'<i title="Sent from the website">Site</i>':''}<time>${time(l.time)}</time><span>${esc(l.text)}</span></p>`}).join('')||'<p class="quiet">Nobody has said anything since the last restart.</p>';
+  s.innerHTML=L.map(l=>{const d=new Date(l.time).toDateString(),q=d!==day&&day?`<p class="day">${esc(new Date(l.time).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))}</p>`:'';day=d;const me=you&&new RegExp('(^|\\W)'+you.replace(/\W/g,'')+'(\\W|$)','i').test(l.text)&&l.who!==you;return`${q}<p class="${l.who===you?'own':me?'ping':''}"><b style="color:${hue(l.who)}"><a href="player?n=${encodeURIComponent(l.who)}">${esc(l.who)}</a></b>${l.site?'<i title="Sent from the website">Site</i>':''}<time>${time(l.time)}</time><span>${esc(l.text)}</span></p>`}).join('')||'<p class="quiet">Nobody has said anything since the last restart.</p>';
   if(stick)s.scrollTop=s.scrollHeight;else if(more)box.querySelector('.newer').hidden=false;
   const f=box.querySelector('form');f.hidden=!send;if(!send)note('Writing from the site is turned off right now.');
 }

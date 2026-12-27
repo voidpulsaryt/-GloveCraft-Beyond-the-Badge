@@ -7,6 +7,8 @@ module.exports = async (req, res) => {
   if (process.env.BADGELINK_KEY) headers['X-Badge-Key'] = process.env.BADGELINK_KEY.trim();
   if (route === 'live') cache = 'public, max-age=0, s-maxage=10, stale-while-revalidate=30';
   else if (route === 'map') cache = 'public, max-age=0, s-maxage=20, stale-while-revalidate=60';
+  else if (route === 'shops') cache = 'public, max-age=0, s-maxage=20, stale-while-revalidate=60';
+  else if (route === 'player') { const n = String(q.n || ''); if (n && !/^[A-Za-z0-9_.]{1,32}$/.test(n)) return say(404, { error: 'player' }); if (n) path += '?n=' + n; cache = 'public, max-age=0, s-maxage=20, stale-while-revalidate=60'; }
   else if (route === 'players') cache = 'public, max-age=0, s-maxage=2, stale-while-revalidate=4';
   else if (route === 'tile') {
     if (!/^[a-z0-9_]{1,60}$/.test(q.w || '') || !/^-?\d{1,6}\.-?\d{1,6}$/.test(q.t || '')) return say(400, { error: 'tile' });
