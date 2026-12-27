@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cobblemon-btb.vercel.app/sitemap.xml

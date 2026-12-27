@@ -7,9 +7,10 @@ const cap=s=>s.replace(/\b\w/g,c=>c.toUpperCase());
 const pct=v=>(v>=1?v.toFixed(1):v>=.01?v.toFixed(2):v>=.0001?v.toFixed(4):v.toFixed(6))+'%';
 const one=v=>{const n=100/v;if(n<1.5)return'most spawns there';const d=10**Math.max(0,Math.floor(Math.log10(n))-1);return'1 in '+(Math.round(n/d)*d).toLocaleString('en-US')};
 const types=t=>t.map(x=>`<span class="ty" style="--c:${C[x]||'#666'}">${esc(x)}</span>`).join(' ');
-let D=[],by={},shown=60,caught=new Set();
-try{caught=new Set(JSON.parse(localStorage.getItem('btb-caught')||'[]'))}catch{}
-const save=()=>{try{localStorage.setItem('btb-caught',JSON.stringify([...caught]))}catch{}};
+let D=[],by={},shown=60;const caught={has:i=>BTB.caught.has(i),get size(){return BTB.caught.size}};
+// attacker: [strong against, weak against, no effect on]
+const EFF={normal:['','rock steel','ghost'],fire:['grass ice bug steel','fire water rock dragon',''],water:['fire ground rock','water grass dragon',''],electric:['water flying','electric grass dragon','ground'],grass:['water ground rock','fire grass poison flying bug dragon steel',''],ice:['grass ground flying dragon','fire water ice steel',''],fighting:['normal ice rock dark steel','poison flying psychic bug fairy','ghost'],poison:['grass fairy','poison ground rock ghost','steel'],ground:['fire electric poison rock steel','grass bug','flying'],flying:['grass fighting bug','electric rock steel',''],psychic:['fighting poison','psychic steel','dark'],bug:['grass psychic dark','fire fighting poison flying ghost steel fairy',''],rock:['fire ice flying bug','fighting ground steel',''],ghost:['psychic ghost','dark','normal'],dragon:['dragon','steel','fairy'],dark:['psychic ghost','fighting dark fairy',''],steel:['ice rock fairy','fire water electric steel',''],fairy:['fighting dragon dark','fire poison steel','']};
+const hits=t=>{const o={};for(const a in EFF){let m=1;for(const d of t){const[s,w,n]=EFF[a].map(x=>x.split(' '));m*=n.includes(d)?0:s.includes(d)?2:w.includes(d)?.5:1}if(m!==1)(o[m]||=[]).push(a)}return[[4,'Takes 4×'],[2,'Takes 2×'],[.5,'Takes half'],[.25,'Takes a quarter'],[0,'Immune to']].filter(([k])=>o[k]).map(([k,l])=>`<p><b>${l}</b> ${types(o[k])}</p>`).join('')};
 const rar=p=>p.r==null?(p.f.length?'Fossil or lab':p.pre?'Evolve only':'Not in the wild'):RAR[p.r];
 const at=(p,pl)=>pl?p.w.filter(w=>w[0]===pl).sort((a,b)=>b[2]-a[2])[0]:p.w[0];
 const starters=new Set('bulbasaur charmander squirtle chikorita cyndaquil totodile treecko torchic mudkip turtwig chimchar piplup snivy tepig oshawott chespin fennekin froakie rowlet litten popplio grookey scorbunny sobble sprigatito fuecoco quaxly'.split(' '));
@@ -30,11 +31,11 @@ function open(id){
   const p=by[id];if(!p)return;const link=i=>`<a href="#${esc(i)}">${esc(by[i].name)}</a>`;
   const chain=[p.pre?`Evolves from ${link(p.pre)}.`:'',...p.ev.map(e=>`Evolves into ${link(e[0])}${e[1]?` (${esc(e[1])})`:''}.`)].filter(Boolean).join('<br>');
   $('card').innerHTML=`<div class="top" style="--c:${C[p.t[0]]||'#666'}"><form method="dialog"><button aria-label="Close">Close</button></form><i>${p.n>1025?'New to this server':'#'+String(p.n).padStart(4,'0')+' · Generation '+p.g}</i><h2>${esc(p.name)}</h2><p>${types(p.t)}</p></div>
-  <div class="in"><button id="got" class="quiet">${caught.has(p.id)?'Caught. Undo':'Mark as caught'}</button>
+  <div class="in"><div class="acts"><button id="got" class="quiet">${caught.has(p.id)?'Caught. Undo':'Mark as caught'}</button>${p.w.length?`<button id="want" class="quiet">${BTB.hunt.has(p.id)?'On your hunt list. Remove':'Add to hunt list'}</button>`:''}<button class="quiet" data-copy="${esc(location.origin+location.pathname+'#'+p.id)}">Copy link</button></div>
   <dl><dt>Rarity</dt><dd>${esc(rar(p))}${p.k?', '+esc(p.k):''}</dd>${p.lv?`<dt>Wild level</dt><dd>${p.lv[0]===p.lv[1]?p.lv[0]:p.lv.join(' to ')}</dd>`:''}${p.f.length?`<dt>Restore from</dt><dd>${p.f.map(esc).join('<br>')}</dd>`:''}${p.a?'<dt>Alpha</dt><dd>Can appear as a stronger alpha</dd>':''}</dl>${chain?`<p>${chain}</p>`:''}
   <h3>Where to find it</h3>${p.w.length?`<table class="stack"><thead><tr><th>Place</th><th>How</th><th class="num">Chance</th></tr></thead><tbody>${p.w.slice(0,14).map(w=>`<tr><td data-l="Place"><b>${esc(w[0])}</b></td><td data-l="How">${esc([w[1],w[3]&&w[3]+' only',w[4]].filter(Boolean).join(' · '))}</td><td data-l="Chance" class="num">${pct(w[2])}<br><small>${one(w[2])}</small></td></tr>`).join('')}</tbody></table>${p.w.length>14?`<p class="lead">Plus ${p.w.length-14} more spots with lower odds.</p>`:''}`:`<p>${p.pre?'It doesn’t appear in the wild. Evolve '+link(p.pre)+' to get one.':p.f.length?'It doesn’t appear in the wild. Restore it with the item above.':'It doesn’t appear in the wild on this server right now.'}</p>`}
-  <h3>Base stats</h3><div class="st">${p.s.map((v,i)=>`<span>${ST[i]}</span><u><s style="width:${Math.min(100,v/1.8)}%"></s></u><b>${v}</b>`).join('')}</div></div>`;
-  $('got').onclick=()=>{caught.has(p.id)?caught.delete(p.id):caught.add(p.id);save();list();open(id)};
+  <h3>In battle</h3><div class="mt">${hits(p.t)}</div><h3>Base stats</h3><div class="st">${p.s.map((v,i)=>`<span>${ST[i]}</span><u><s style="width:${Math.min(100,v/1.8)}%"></s></u><b>${v}</b>`).join('')}</div></div>`;
+  $('got').onclick=()=>{BTB.flip('caught',p.id);open(id)};if($('want'))$('want').onclick=()=>{BTB.flip('hunt',p.id);open(id)};
   if(!$('card').open)$('card').showModal();$('card').scrollTop=0;
 }
 const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(by[h])open(h);else if($('card').open)$('card').close()};
@@ -51,5 +52,5 @@ $('more').onclick=()=>{shown+=120;list()};
 $('dex').onclick=e=>{const b=e.target.closest('.mon');if(b)location.hash=b.dataset.id};
 $('card').addEventListener('close',()=>history.replaceState(null,'',location.pathname+location.search));
 $('card').onclick=e=>{if(e.target===$('card'))$('card').close()};
-addEventListener('hashchange',route);
+addEventListener('hashchange',route);addEventListener('btb',()=>D.length&&list());
 }

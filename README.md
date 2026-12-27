@@ -16,3 +16,8 @@ To preview it, run `python3 tools/preview.py` and open http://localhost:8000. It
 ## Credits
 
 A fan project by GloveCraft. Not affiliated with or endorsed by Mojang, Microsoft, Nintendo, Game Freak, Creatures, The Pokémon Company or the Cobblemon team.
+
+## Pages and tools
+- Page text, prices and lists are in `tools/build.py`. Colours and motion are in `assets/style.css`, under "Gate theme" and "Motion".
+- `assets/site.js` runs the search, menu and saved progress. `assets/hunt.js`, `assets/journal.js` and `assets/money.js` run the hunt planner, badge case and calculators.
+- `data/server.json` holds loot tables, crate odds and story text. `data/search.json`, `data/today.json` and `sitemap.xml` are made by the build.

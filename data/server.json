@@ -1,0 +1,2988 @@
+{
+"places": {
+"gate-ruin": {
+"loot": [
+{
+"items": [
+[
+"Exp. Candy S",
+[
+1,
+4
+],
+60
+],
+[
+"Ultra ball",
+[
+2,
+4
+],
+45
+],
+[
+"Exp. Candy M",
+[
+1,
+2
+],
+40
+],
+[
+"Diamond",
+[
+1,
+3
+],
+40
+],
+[
+"Enchanted book",
+[
+1,
+1
+],
+40
+],
+[
+"Ender pearl",
+[
+1,
+4
+],
+40
+],
+[
+"Golden apple",
+[
+1,
+1
+],
+36
+],
+[
+"Obsidian",
+[
+2,
+6
+],
+36
+],
+[
+"Dusk stone",
+[
+1,
+1
+],
+25
+],
+[
+"Moon stone",
+[
+1,
+1
+],
+25
+],
+[
+"Rare candy",
+[
+1,
+1
+],
+19
+]
+],
+"coins": [
+[
+"Gold coins",
+[
+1,
+2
+],
+100
+]
+]
+}
+],
+"spacing": 512,
+"mons": [
+[
+"unown",
+"uncommon",
+"15-30"
+],
+[
+"golett",
+"uncommon",
+"20-40"
+],
+[
+"baltoy",
+"common",
+"15-34"
+]
+]
+},
+"watchtower": {
+"loot": [
+{
+"items": [
+[
+"Poké Ball",
+[
+2,
+6
+],
+67
+],
+[
+"Exp. Candy S",
+[
+1,
+4
+],
+47
+],
+[
+"Great ball",
+[
+1,
+4
+],
+41
+],
+[
+"Exp. Candy M",
+[
+1,
+2
+],
+30
+],
+[
+"Enchanted book",
+[
+1,
+1
+],
+27
+],
+[
+"Ender pearl",
+[
+1,
+3
+],
+27
+],
+[
+"Ultra ball",
+[
+1,
+2
+],
+18
+],
+[
+"Diamond",
+[
+1,
+2
+],
+18
+],
+[
+"Spyglass",
+[
+1,
+1
+],
+18
+],
+[
+"Golden apple",
+[
+1,
+1
+],
+18
+],
+[
+"Rare candy",
+[
+1,
+1
+],
+14
+]
+],
+"coins": [
+[
+"Iron coins",
+[
+5,
+10
+],
+75
+],
+[
+"Gold coins",
+[
+1,
+1
+],
+25
+]
+]
+},
+{
+"items": [
+[
+"Potion",
+[
+1,
+3
+],
+55
+],
+[
+"Arrow",
+[
+6,
+16
+],
+48
+],
+[
+"Iron ingot",
+[
+2,
+5
+],
+48
+],
+[
+"Bread",
+[
+2,
+5
+],
+48
+],
+[
+"Super potion",
+[
+1,
+2
+],
+40
+],
+[
+"Revive",
+[
+1,
+1
+],
+31
+],
+[
+"Iron sword (enchanted)",
+[
+1,
+1
+],
+27
+],
+[
+"Bow (enchanted)",
+[
+1,
+1
+],
+27
+]
+],
+"coins": [
+[
+"Iron coins",
+[
+2,
+6
+],
+100
+]
+]
+}
+],
+"spacing": 352,
+"mons": [
+[
+"skarmory",
+"uncommon",
+"20-35"
+],
+[
+"hoothoot",
+"common",
+"8-19"
+],
+[
+"honedge",
+"uncommon",
+"15-30"
+]
+]
+},
+"end-observatory": {
+"loot": [
+{
+"items": [
+[
+"Exp. Candy S",
+[
+1,
+4
+],
+63
+],
+[
+"Diamond",
+[
+1,
+4
+],
+52
+],
+[
+"Ultra ball",
+[
+2,
+5
+],
+48
+],
+[
+"Chorus fruit",
+[
+3,
+8
+],
+48
+],
+[
+"Ender pearl",
+[
+2,
+6
+],
+48
+],
+[
+"Exp. Candy M",
+[
+1,
+2
+],
+43
+],
+[
+"Enchanted book",
+[
+1,
+1
+],
+43
+],
+[
+"Rare candy",
+[
+1,
+1
+],
+21
+],
+[
+"Shulker shell",
+[
+1,
+1
+],
+14
+],
+[
+"Enchanted golden apple",
+[
+1,
+1
+],
+7
+]
+],
+"coins": [
+[
+"Gold coins",
+[
+2,
+3
+],
+100
+]
+]
+}
+],
+"spacing": 288,
+"mons": [
+[
+"elgyem",
+"common",
+"25-41"
+],
+[
+"beheeyem",
+"uncommon",
+"42-55"
+],
+[
+"lunatone",
+"uncommon",
+"30-50"
+],
+[
+"clefairy",
+"uncommon",
+"25-40"
+]
+]
+},
+"trainers-rest": {
+"loot": [
+{
+"items": [
+[
+"Poké Ball",
+[
+2,
+6
+],
+66
+],
+[
+"Potion",
+[
+1,
+3
+],
+46
+],
+[
+"Exp. Candy S",
+[
+1,
+4
+],
+46
+],
+[
+"Great ball",
+[
+1,
+4
+],
+40
+],
+[
+"Super potion",
+[
+1,
+2
+],
+33
+],
+[
+"Exp. Candy M",
+[
+1,
+2
+],
+30
+],
+[
+"Revive",
+[
+1,
+1
+],
+26
+],
+[
+"Ultra ball",
+[
+1,
+2
+],
+18
+],
+[
+"Rare candy",
+[
+1,
+1
+],
+14
+]
+],
+"coins": [
+[
+"Iron coins",
+[
+2,
+5
+],
+100
+]
+]
+}
+],
+"spacing": 320,
+"mons": [
+[
+"happiny",
+"uncommon",
+"5-15"
+],
+[
+"meowth",
+"common",
+"5-20"
+],
+[
+"herdier",
+"uncommon",
+"16-28"
+]
+]
+},
+"crashed-plane": {
+"loot": [
+{
+"items": [
+[
+"Poké Ball",
+[
+2,
+6
+],
+71
+],
+[
+"Iron ingot",
+[
+2,
+6
+],
+51
+],
+[
+"Great ball",
+[
+1,
+4
+],
+44
+],
+[
+"Copper ingot",
+[
+3,
+9
+],
+44
+],
+[
+"Firework rocket",
+[
+3,
+8
+],
+37
+],
+[
+"Phantom membrane",
+[
+1,
+3
+],
+29
+],
+[
+"String",
+[
+2,
+5
+],
+29
+],
+[
+"Ultra ball",
+[
+1,
+2
+],
+20
+],
+[
+"Propeller",
+[
+1,
+1
+],
+16
+],
+[
+"Engine",
+[
+1,
+1
+],
+11
+]
+],
+"coins": [
+[
+"Iron coins",
+[
+3,
+8
+],
+100
+]
+]
+}
+],
+"spacing": 384,
+"mons": [
+[
+"drifloon",
+"uncommon",
+"10-27"
+],
+[
+"magnemite",
+"common",
+"10-28"
+],
+[
+"starly",
+"common",
+"5-13"
+]
+]
+},
+"forgotten-vault": {
+"loot": [
+{
+"items": [
+[
+"Exp. Candy S",
+[
+1,
+4
+],
+64
+],
+[
+"Ultra ball",
+[
+2,
+5
+],
+49
+],
+[
+"Diamond",
+[
+1,
+3
+],
+49
+],
+[
+"Enchanted book",
+[
+1,
+1
+],
+49
+],
+[
+"Gold ingot",
+[
+3,
+8
+],
+49
+],
+[
+"Exp. Candy M",
+[
+1,
+2
+],
+44
+],
+[
+"Golden apple",
+[
+1,
+2
+],
+44
+],
+[
+"Rare candy",
+[
+1,
+1
+],
+22
+],
+[
+"Max revive",
+[
+1,
+1
+],
+22
+],
+[
+"Echo shard",
+[
+1,
+1
+],
+22
+],
+[
+"Diamond pickaxe (enchanted)",
+[
+1,
+1
+],
+15
+]
+],
+"coins": [
+[
+"Gold coins",
+[
+1,
+3
+],
+100
+]
+]
+}
+],
+"spacing": 288,
+"mons": [
+[
+"spiritomb",
+"ultra-rare",
+"35-50"
+],
+[
+"golett",
+"common",
+"25-42"
+],
+[
+"bronzor",
+"uncommon",
+"20-32"
+],
+[
+"sableye",
+"uncommon",
+"20-40"
+]
+]
+},
+"abandoned-station": {
+"loot": [
+{
+"items": [
+[
+"Rail",
+[
+6,
+16
+],
+64
+],
+[
+"Coal",
+[
+3,
+10
+],
+56
+],
+[
+"Iron ingot",
+[
+2,
+6
+],
+56
+],
+[
+"Redstone",
+[
+2,
+8
+],
+48
+],
+[
+"Powered rail",
+[
+2,
+6
+],
+38
+],
+[
+"Gold ingot",
+[
+1,
+3
+],
+33
+],
+[
+"Minecart",
+[
+1,
+1
+],
+27
+],
+[
+"Chisel",
+[
+1,
+1
+],
+21
+]
+],
+"coins": [
+[
+"Iron coins",
+[
+3,
+8
+],
+100
+]
+]
+}
+],
+"spacing": 384,
+"mons": [
+[
+"magnemite",
+"common",
+"10-28"
+],
+[
+"klink",
+"uncommon",
+"15-35"
+],
+[
+"rolycoly",
+"common",
+"8-17"
+]
+]
+},
+"market-stalls": {
+"loot": [
+{
+"items": [
+[
+"Poké Ball",
+[
+2,
+6
+],
+74
+],
+[
+"Great ball",
+[
+1,
+4
+],
+47
+],
+[
+"Emerald",
+[
+1,
+3
+],
+47
+],
+[
+"Golden carrot",
+[
+1,
+4
+],
+40
+],
+[
+"Pumpkin pie",
+[
+1,
+4
+],
+40
+],
+[
+"Honey bottle",
+[
+1,
+3
+],
+31
+],
+[
+"Ultra ball",
+[
+1,
+2
+],
+22
+],
+[
+"Chisel",
+[
+1,
+1
+],
+22
+],
+[
+"Name tag",
+[
+1,
+1
+],
+22
+]
+],
+"coins": [
+[
+"Iron coins",
+[
+4,
+10
+],
+75
+],
+[
+"Gold coins",
+[
+1,
+1
+],
+25
+]
+]
+}
+],
+"spacing": 352,
+"mons": [
+[
+"meowth",
+"common",
+"5-20"
+],
+[
+"persian",
+"rare",
+"28-38"
+],
+[
+"furfrou",
+"uncommon",
+"10-25"
+]
+]
+},
+"watchers-camp": {
+"loot": [
+{
+"items": [
+[
+"Poké Ball",
+[
+2,
+6
+],
+64
+],
+[
+"Potion",
+[
+1,
+3
+],
+44
+],
+[
+"Great ball",
+[
+1,
+4
+],
+38
+],
+[
+"Cooked beef",
+[
+2,
+5
+],
+38
+],
+[
+"Arrow",
+[
+4,
+12
+],
+38
+],
+[
+"Super potion",
+[
+1,
+2
+],
+31
+],
+[
+"Iron ingot",
+[
+1,
+4
+],
+31
+],
+[
+"Revive",
+[
+1,
+1
+],
+24
+],
+[
+"Ultra ball",
+[
+1,
+2
+],
+17
+]
+],
+"coins": [
+[
+"Iron coins",
+[
+2,
+5
+],
+100
+]
+]
+}
+],
+"spacing": 320,
+"mons": [
+[
+"growlithe",
+"uncommon",
+"8-22"
+],
+[
+"hoothoot",
+"common",
+"5-18"
+]
+]
+},
+"wayshrine": {
+"loot": [
+{
+"items": [
+[
+"Exp. Candy S",
+[
+1,
+4
+],
+41
+],
+[
+"Potion",
+[
+1,
+3
+],
+41
+],
+[
+"Amethyst shard",
+[
+2,
+6
+],
+36
+],
+[
+"Super potion",
+[
+1,
+2
+],
+29
+],
+[
+"Lapis lazuli",
+[
+2,
+6
+],
+29
+],
+[
+"Exp. Candy M",
+[
+1,
+2
+],
+26
+],
+[
+"Revive",
+[
+1,
+1
+],
+23
+],
+[
+"Experience bottle",
+[
+1,
+4
+],
+23
+],
+[
+"Rare candy",
+[
+1,
+1
+],
+12
+]
+],
+"coins": [
+[
+"Iron coins",
+[
+2,
+6
+],
+100
+]
+]
+}
+],
+"spacing": 256,
+"mons": [
+[
+"natu",
+"common",
+"8-24"
+],
+[
+"espeon",
+"ultra-rare",
+"25-40"
+],
+[
+"solosis",
+"uncommon",
+"8-24"
+]
+]
+}
+},
+"crates": {
+"vote": [
+[
+"16 Poké Balls",
+"common",
+22.4
+],
+[
+"10 Great Balls",
+"common",
+16.8
+],
+[
+"6 Small Exp. Candies",
+"common",
+13.1
+],
+[
+"16 Steak",
+"common",
+13.1
+],
+[
+"4 Medium Exp. Candies",
+"uncommon",
+9.3
+],
+[
+"16 Iron Ingots",
+"uncommon",
+7.5
+],
+[
+"10 Levels",
+"uncommon",
+5.6
+],
+[
+"8 Ultra Balls",
+"rare",
+3.7
+],
+[
+"2 Rare Candies",
+"rare",
+2.8
+],
+[
+"2 Gold Coins",
+"rare",
+2.8
+],
+[
+"Lucky Egg",
+"epic",
+1.9
+],
+[
+"Legendary Key",
+"legendary",
+0.9
+]
+],
+"trainer": [
+[
+"8 Poké Balls",
+"common",
+20.0
+],
+[
+"4 Super Potions",
+"common",
+18.2
+],
+[
+"2 Revives",
+"common",
+14.5
+],
+[
+"4 Small Exp. Candies",
+"common",
+12.7
+],
+[
+"Fire Stone",
+"uncommon",
+4.5
+],
+[
+"Water Stone",
+"uncommon",
+4.5
+],
+[
+"Thunder Stone",
+"uncommon",
+4.5
+],
+[
+"Leaf Stone",
+"uncommon",
+4.5
+],
+[
+"Exp. Share",
+"rare",
+3.6
+],
+[
+"Rare Candy",
+"rare",
+3.6
+],
+[
+"Metal Coat",
+"rare",
+2.7
+],
+[
+"King's Rock",
+"rare",
+2.7
+],
+[
+"Leftovers",
+"epic",
+1.8
+],
+[
+"Destiny Knot",
+"epic",
+1.8
+]
+],
+"legendary": [
+[
+"5 Rare Candies",
+"uncommon",
+20.2
+],
+[
+"24 Ultra Balls",
+"uncommon",
+18.5
+],
+[
+"16 Diamonds",
+"uncommon",
+15.1
+],
+[
+"Emerald Coin",
+"rare",
+10.1
+],
+[
+"4 XL Exp. Candies",
+"rare",
+7.6
+],
+[
+"Totem of Undying",
+"rare",
+6.7
+],
+[
+"4 Netherite Scrap",
+"rare",
+5.9
+],
+[
+"Elytra",
+"epic",
+4.2
+],
+[
+"Ability Patch",
+"epic",
+3.4
+],
+[
+"2 Netherite Ingots",
+"epic",
+3.4
+],
+[
+"Master Ball",
+"legendary",
+1.7
+],
+[
+"Beacon",
+"legendary",
+1.7
+],
+[
+"The Watcher's Blade",
+"legendary",
+1.7
+]
+]
+},
+"lore": {
+"229B9E": [
+"Old Bram's Garden",
+"*Old Bram* has grown berries on this hill for sixty years. He talks to them. He says the good ones talk *back*."
+],
+"57F2B4": [
+"-",
+"*'Bitter as goodbye,'* says Bram. It makes a sturdy Pokémon a little less so, and a lot more fond of you."
+],
+"531070": [
+"-",
+"Bram feeds these to young fighters who only know how to hit. *'Softens the fists. Opens the ears.'*"
+],
+"373C9D": [
+"-",
+"Travellers once traded these at the city walls. The walls are gone. *The bushes aren't.*"
+],
+"554BEE": [
+"-",
+"It tastes the way moonlight looks. Bram's late wife planted the *first one*."
+],
+"59713A": [
+"-",
+"Children eat them straight off the vine and pull faces. *Pokémon do too.*"
+],
+"4E9FB0": [
+"-",
+"Hot enough to slow anyone down. Bram ate three on a dare in his youth and *still talks about it*."
+],
+"510040": [
+"-",
+"It only ripens when the bush is nearly dead. *Last-chance berries*, Bram calls them."
+],
+"3A9077": [
+"-",
+"A sailor swapped Bram this seed for a night's shelter. The sea is still in it. So is the *temper*."
+],
+"3E3CBD": [
+"-",
+"Bram found it growing beside one of the *cracks*. It glows a little on nights when the badge does."
+],
+"522631": [
+"-",
+"Bram keeps one by the bed. *'Sixty years, never missed a sunrise.'*"
+],
+"61813C": [
+"-",
+"After the summer of fires, Bram gave these away *by the cartload* and never took a coin."
+],
+"5D14DC": [
+"Sella's Tea House",
+"*Sella* is Bram's sister. He grows, she brews. She swears the right cup of tea can change how you *carry yourself* without changing who you are."
+],
+"366320": [
+"-",
+"For the one who eats alone and *hits like a landslide*."
+],
+"7D2DF9": [
+"-",
+"Sella serves it in a stone cup. *It suits people who don't change their minds.*"
+],
+"1FF28A": [
+"-",
+"She caught a Pokémon stealing this one. *She let it.*"
+],
+"755CD1": [
+"-",
+"Slow to pour and slow to drink. *Courage takes its time.*"
+],
+"6376A7": [
+"-",
+"It fizzes. *Nobody has worked out why.* Sella won't say."
+],
+"54CE3C": [
+"-",
+"Best enjoyed lying down, *with no plans*."
+],
+"71B3AE": [
+"-",
+"Two sips and you'll tell the truth. *Three and you'll shout it.*"
+],
+"7A4F83": [
+"-",
+"It boils over every single time. *That's how you know it's ready.*"
+],
+"312A1F": [
+"-",
+"So gentle you'd never guess what it does *on a battlefield*."
+],
+"1DB2F5": [
+"-",
+"The best cup in the house. *It would never tell you so.*"
+],
+"3FDE41": [
+"-",
+"Sella's own favourite. *The chair by the window is hers.*"
+],
+"27F2C0": [
+"-",
+"Drink it in silence and you'll hear *the Gate humming*, very far away."
+],
+"77FCC8": [
+"-",
+"She brewed it for the whole village the night *the first crack* opened."
+],
+"5ED408": [
+"-",
+"For big, strong hands that are *afraid of breaking things*."
+],
+"4A7CB8": [
+"-",
+"She measures this one leaf by leaf. *Then she measures again.*"
+],
+"2F7F15": [
+"-",
+"It talks back. *So did Corin*, she says, the last time he sat here."
+],
+"516179": [
+"-",
+"Made from the first leaves of spring. *It still believes everyone.*"
+],
+"573E94": [
+"-",
+"It hides at the back of the shelf. *Be patient with it.*"
+],
+"0F631C": [
+"-",
+"Gone before it cools. *So is whoever drinks it.*"
+],
+"2C04B4": [
+"-",
+"You can hear people laughing over this one *from the road*."
+],
+"01F45D": [
+"Ida's Road Clinic",
+"*Healer Ida* walks between the Pokécenters with a cart and a lantern. She has one rule: *nobody gets left on the road*."
+],
+"32E0B7": [
+"-",
+"Ida's first lesson: a small kindness *right now* beats a great one tomorrow."
+],
+"490DDC": [
+"-",
+"She brews it stronger for trainers who say they're *fine*."
+],
+"6A265F": [
+"-",
+"The recipe came from a rival healer. They haven't spoken in ten years. *They still trade bottles.*"
+],
+"4822A5": [
+"-",
+"Ida keeps one bottle in her coat. She has never said *who it's for*."
+],
+"7626B1": [
+"-",
+"*'Up you get, love.'* It works on Pokémon. Ida has tried it on trainers too."
+],
+"67D067": [
+"-",
+"Every cure on the cart starts in this pot. *It hasn't been empty in twenty years.*"
+],
+"0435E4": [
+"-",
+"It takes a week to make and a second to use. Ida thinks that's a *fair trade*."
+],
+"6FEB3F": [
+"-",
+"It grows where a guardian once wept, or so the story goes. *It's dreadfully bitter.*"
+],
+"03A04C": [
+"-",
+"For when you don't know what's wrong, *only that something is*."
+],
+"10EFA7": [
+"-",
+"Ida learned this one after a storm took the *north road*."
+],
+"46ACB0": [
+"-",
+"She ran out during the summer of fires. *She has never run out since.*"
+],
+"78AB04": [
+"-",
+"Smells like cold rain. *Works like cold rain.*"
+],
+"404E10": [
+"-",
+"Half the recipe is venom. *Ida finds that hopeful.*"
+],
+"0BDD6B": [
+"-",
+"It's warm in your hand even when it's snowing. *Hold it for a moment first.*"
+],
+"2FDB3B": [
+"-",
+"The old way, from before the bottles. Bitter, honest and *made by hand*."
+],
+"589A22": [
+"-",
+"Ida's grandmother wrote *'more honey'* in the margin. She was right."
+],
+"2BE1ED": [
+"-",
+"One pinch. *Not two.* Ida won't explain the scar."
+],
+"428195": [
+"-",
+"It takes a master to make one. *Ida says you're ready.*"
+],
+"08C849": [
+"-",
+"Ida doesn't like the *battle shelf*, but she'd rather you had it than not."
+],
+"4C3522": [
+"-",
+"For the one who stands in front *so that nobody else has to*."
+],
+"5A8165": [
+"-",
+"Raises Special Defense in battle. *Ida wore a little herself* the night she met the Gate's light."
+],
+"54A8E8": [
+"-",
+"Tastes like running downhill. *Try to stop before the bottom.*"
+],
+"00FA91": [
+"-",
+"The bottle hums. *Don't shake it.*"
+],
+"358461": [
+"-",
+"Captain Rusk buys these by the crate. *Ida makes him say please.*"
+],
+"2D6C54": [
+"-",
+"One perfect chance. *Ida hopes you won't need it.*"
+],
+"2709BD": [
+"-",
+"A little quiet in the middle of the shouting. *Five turns of it.*"
+],
+"5958E7": [
+"The Strengthening Shelf",
+"*'Medicine mends you,'* says Ida. *'These build you.'* She only sells them to trainers who also rest."
+],
+"343EAA": [
+"-",
+"Corin bought one of these on his last visit. *He never picked it up.*"
+],
+"20AA7B": [
+"-",
+"For guardians in the making. *The good kind.*"
+],
+"143823": [
+"-",
+"Ida swears it's in the milk. *It isn't only in the milk.*"
+],
+"507BF7": [
+"-",
+"The delivery boy tried one. *He arrives yesterday now.*"
+],
+"669FEA": [
+"-",
+"For the move you love too much *to use just once*."
+],
+"38A712": [
+"-",
+"Everything you had in you, *and a little you didn't know about*."
+],
+"6C2F16": [
+"-",
+"It keeps out more than the cold. *The Gate's light bends around it.*"
+],
+"35872C": [
+"-",
+"It wakes something that was *always there*, asleep under the rest."
+],
+"0A270D": [
+"-",
+"A different road to the same place. *Ida took one once.*"
+],
+"find-root": [
+"Off the Map",
+"Maren unrolls a map with ten burnt holes in it. *'Corin did that,'* she says. *'He didn't want me following him.'*"
+],
+"find-camp": [
+"The Fire Is Lit",
+"Forty watchers once kept fires like this one. *Somebody* still feeds it, and it isn't Thorne."
+],
+"find-rest": [
+"All Welcome",
+"Every trainer who sleeps here signs the guest book. *Corin's name is on page nine.*"
+],
+"find-market": [
+"Back Soon",
+"The traders left in a hurry, and left their *best stock* behind. Marlow Finch won't say why."
+],
+"find-shrine": [
+"A Light on the Road",
+"The old roads had a crystal at every turn. It glows brighter when *a Seal is near*."
+],
+"find-tower": [
+"Eyes on the Gate",
+"The orders are still nailed to the top step. *'If it speaks to you, do not answer.'*"
+],
+"find-gate": [
+"Shut for a Reason",
+"It's only a copy of the Gate. *So why is the glass warm?*"
+],
+"find-station": [
+"Six Hundred Years Late",
+"Gus swept this platform every morning for a year. *He never found the end of the line.*"
+],
+"find-plane": [
+"Everybody Walked Away",
+"Wren calls it a *landing*. Gus calls it a *tree*."
+],
+"find-vault": [
+"Do Not Wake It",
+"Maren counted eight lanterns on the way in. *She counted nine on the way out.*"
+],
+"find-observatory": [
+"It Looks Back",
+"The last astronomer pointed his glass at the dark and found *something already watching*."
+],
+"find-done": [
+"Ten Small Holes",
+"You hold the finished map to the light. The ten burns make a shape: *a door*, standing open."
+],
+"6C0152": [
+"Where the Sky Fell In",
+"When the Gate was forged, *sparks* flew across the world and buried themselves deep. The gem cutter *Tamsin* has spent her life digging for them."
+],
+"4882C5": [
+"-",
+"*'A stone with a heartbeat,'* says Tamsin. *'Hold it to your ear. Now hold it to your partner's. Hear that?'*"
+],
+"6E1B6A": [
+"-",
+"Tamsin sets the stone herself and won't take payment. *'Just don't break their heart,'* she says."
+],
+"1E446D": [
+"-",
+"Blank for now. *It's waiting to hear a name.*"
+],
+"577BC6": [
+"-",
+"For one moment you both stop being afraid. *That's all it ever was.* // *Mega Evolve a Pokémon* for the first time."
+],
+"5A234A": [
+"-",
+"Tamsin locks this one in a box. *It's never in the box.*"
+],
+"4C6B1E": [
+"-",
+"It won every match in the forest and *bowed after each one*."
+],
+"1D8DDD": [
+"-",
+"A mother stepped back one day, *and her little one stepped forward*."
+],
+"064906": [
+"-",
+"It was built to win. It learned to *choose* instead."
+],
+"1CDE68": [
+"-",
+"It dreamed of flying for so long that the sky *gave in*."
+],
+"11CCDC": [
+"-",
+"It moves between two leaves *before either one falls*."
+],
+"2A2136": [
+"-",
+"It never strikes twice. *It has never needed to.*"
+],
+"35634E": [
+"-",
+"The maps in this region are *redrawn every spring*. This is why."
+],
+"520DA1": [
+"-",
+"Old Bram cried when he saw it bloom. *He says it was pollen.*"
+],
+"60E9E2": [
+"-",
+"Sailors followed it home on the night *the lighthouse went dark*."
+],
+"4C5C8D": [
+"-",
+"It ruled the air before there were birds. *It's still a little bitter about that.*"
+],
+"1688D5": [
+"-",
+"It remembered being a dragon *the moment someone believed it*."
+],
+"39A61B": [
+"-",
+"It was only ever looking for the child who *left it behind*."
+],
+"4EEA2F": [
+"-",
+"When the great wave came, it stood at the edge of town *and did not move*."
+],
+"405835": [
+"-",
+"Its fire turned blue the day it *finally lost its temper*."
+],
+"7020DA": [
+"-",
+"Tamsin found it and buried it again. *'Some things are just for looking at.'*"
+],
+"3E5A80": [
+"-",
+"She flies in circles over the sea. *Someone is always beside her.*"
+],
+"42D2ED": [
+"-",
+"It can hear a lie from a mile away. *It has never once left your side.*"
+],
+"35C61C": [
+"-",
+"They laughed at it for years. *It remembers every name.*"
+],
+"0062C3": [
+"-",
+"Farmers plant by it when it passes. *Two harvests that year.*"
+],
+"7C2BA5": [
+"-",
+"It only ever came to *warn people*. They blamed it anyway."
+],
+"30DA5F": [
+"-",
+"Travellers lost in the blizzard say *something large walked ahead of them* and broke the snow."
+],
+"027DE8": [
+"Mewtwo Y: The Quiet Mind",
+"Tamsin's last stone. Hold it and your thoughts *finally go still*."
+],
+"0391FD": [
+"Victini: The Little Victory",
+"It turns up only when you've *already won* and haven't noticed yet."
+],
+"38262D": [
+"-",
+"Corin's old laboratory has one machine still running. It drinks from a *Power Spot*, a place where the Gate's light leaks up through the ground."
+],
+"1DF709": [
+"-",
+"*'Wear this and the light listens to you,'* reads the note on the workbench. *'Do NOT test it indoors.'* There's no roof."
+],
+"203659": [
+"-",
+"A star fell the night Corin left. Maren made a wish on it. *She won't tell you what it was.*"
+],
+"27F8D6": [
+"The Giant's Trial",
+"Corin's record on the wall says *nine*. There's an empty space underneath it for you. // *Dynamax 10 times.*"
+],
+"5627B3": [
+"-",
+"*'Tastes awful,'* wrote Corin. *'Results: very large.'*"
+],
+"134758": [
+"The Raven Over the Lab",
+"Something enormous has nested on the broken roof. *It has been guarding his notes.* // Obtain a *Corviknight*."
+],
+"08FFC2": [
+"-",
+"The orb is a splinter of the Gate itself. Look into it and you'll see your Pokémon *the way the Gate does*."
+],
+"2C9D48": [
+"-",
+"Colourless, until you see it next to the others. *Then it's every colour.*"
+],
+"42E67B": [
+"-",
+"Still warm from *the first campfire*."
+],
+"2086AA": [
+"-",
+"One drop that has *never dried*."
+],
+"6974F2": [
+"-",
+"It snaps at your fingers. *It's just excited.*"
+],
+"1D4DEF": [
+"-",
+"Leave it on the windowsill and it *leans toward the sun*."
+],
+"51152A": [
+"-",
+"Your breath fogs near it, *even in the Nether*."
+],
+"4F23B5": [
+"-",
+"It hums all summer and *goes quiet in the autumn*."
+],
+"5BD95E": [
+"-",
+"You were about to pick it up. *It knew that.*"
+],
+"2430D3": [
+"-",
+"It weighs less than nothing. *Keep a pocket buttoned.*"
+],
+"565C00": [
+"-",
+"Older than the hill it was *found under*."
+],
+"221CEF": [
+"-",
+"Pretty things that glow purple are *a warning*."
+],
+"38CB54": [
+"-",
+"It cracked the hammer that *tried to cut it*."
+],
+"2C34FE": [
+"-",
+"It doesn't look like much. *Neither did the mountain, at first.*"
+],
+"1E50DB": [
+"-",
+"Count your shards. *Now count them again.*"
+],
+"055077": [
+"-",
+"It was sitting on a pile of gold. *The gold was less interesting.*"
+],
+"6B19F6": [
+"-",
+"It's easier to find *with your eyes closed*."
+],
+"3FD0A7": [
+"-",
+"It rings when a guardian *is near*."
+],
+"1A5F02": [
+"-",
+"Somebody left it on your pillow. *There's a tiny thank-you note.*"
+],
+"70A75E": [
+"-",
+"Every colour at once. Corin's last label reads: *'This is what's on the other side.'*"
+],
+"money-mint": [
+"The Coinkeeper",
+"The old kingdoms fell, but their coins still spend. *Marlow Finch* keeps the ledgers now. He says a coin is just a promise with a face on it."
+],
+"money-coins": [
+"Pocket Change",
+"Marlow bites every coin you hand him. *'Force of habit. I once accepted a chocolate one.'*"
+],
+"money-wallet1": [
+"A Place for Coins",
+"Stitched by Marlow's aunt. There's a secret pocket. *He'll deny it.*"
+],
+"money-wallet2": [
+"Making Change",
+"*'Little coins like company,'* says Marlow. *'Big ones like quiet.'*"
+],
+"money-wallet3": [
+"Finders Keepers",
+"This one was owned by a very lucky man, or a *very quick* one."
+],
+"money-wallet4": [
+"Bank in Your Pocket",
+"Forged in the Nether by a banker who *never went home*."
+],
+"money-atm": [
+"Cash Machine",
+"Marlow doesn't trust it. *It has never once complained about its back.*"
+],
+"money-bank": [
+"Safe and Sound",
+"Your name goes into the same ledger as *kings and heroes*. Corin's page is in there too. His balance is one copper."
+],
+"money-banker": [
+"New in Town",
+"A bank needs a face people like. *Marlow admits that it isn't his.*"
+],
+"money-chest": [
+"Treasure Chest",
+"It once belonged to a pirate who *retired early* and grew tomatoes."
+],
+"money-trade": [
+"Fair Trade",
+"Corin traded his boots for a map to the pyramid. *'Best deal I ever made,'* he wrote. It was raining."
+],
+"money-vending": [
+"Self Service",
+"A shopkeeper that never sleeps, never haggles and *never steals the good apples*."
+],
+"money-terminal": [
+"Online Shopping",
+"The old signal towers still work. These days they carry *prices* instead of warnings."
+],
+"money-auction": [
+"Going Once, Going Twice",
+"Half of what's sold here came out of *ruins*. The other half came out of attics."
+],
+"money-network": [
+"Open to the World",
+"From a stall in the mud to every town at once. *Marlow has framed your first receipt.*"
+],
+"money-diamond": [
+"High Roller",
+"Marlow polishes it on his sleeve and gives it back. *Slowly.*"
+],
+"money-tycoon": [
+"Tycoon",
+"There were *eight* of these once, one for each guardian. A wage nobody ever came to collect."
+],
+"root": [
+"A Light in Every Window",
+"When the cracks opened, the old towns emptied. *Mayor Odette* went back with a broom and a bell. *'A world worth saving needs people living in it.'*"
+],
+"lobby": [
+"The Island in the Clouds",
+"Nobody built this island. It was just *there* one morning, with the lamps already lit."
+],
+"home": [
+"Home Sweet Home",
+"*'You can't be brave all day,'* says Odette. *'Put a door somewhere, and close it behind you.'*"
+],
+"travel": [
+"Getting Around",
+"The roads bend strangely since the Gate cracked. *Clever trainers learned to use that.*"
+],
+"daily": [
+"Come Back Tomorrow",
+"Odette leaves something on the step each morning for anyone who *keeps showing up*."
+],
+"vote": [
+"Spread the Word",
+"Towns live on stories. *Tell yours, and someone will come.*"
+],
+"crate": [
+"Try Your Luck",
+"The crates washed up after the first storm. *Nobody has ever found the ship.*"
+],
+"claim": [
+"This Land Is Mine",
+"Drive in a post and say it out loud. *The land remembers who was kind to it.*"
+],
+"postbox": [
+"You've Got Mail",
+"The postman has crossed deserts, wars and one very angry crab. *He has never lost a letter.*"
+],
+"letter": [
+"Pen Pals",
+"Maren still writes to her brother every week. *The letters never come back.* She thinks that's a good sign."
+],
+"town": [
+"A Place to Belong",
+"Every great city was once *one stubborn person* with a bell."
+],
+"grow": [
+"Growing Pains",
+"First come the walls, then the arguments about the walls. *That's how you know it's a town.*"
+],
+"neighbours": [
+"Good Neighbours",
+"Odette's rule: *bake too much on purpose*."
+],
+"nation": [
+"One Nation",
+"The kingdoms that made the Seals had one thing in common. *They made them together.*"
+],
+"market": [
+"Off to Market",
+"Merchants from every broken road meet here. *They don't ask what you're running from.*"
+],
+"browse": [
+"Window Shopping",
+"One stall sells maps to the Gate. *They're all different, and all wrong.*"
+],
+"wanted": [
+"Wanted!",
+"Among the notices is an old one in Maren's handwriting: *'Brother. Tall. Terrible jokes.'* Nobody has taken it down."
+],
+"core": [
+"The Heart of a Shop",
+"It ticks like a clock. *The oldest merchants say good morning to it.*"
+],
+"rent": [
+"Prime Location",
+"The last tenant left a note: *'Good light. Friendly ghost.'*"
+],
+"open": [
+"Open for Business",
+"Turn the sign around and prop the door open. *This is what the guardians were protecting.*"
+],
+"pokemart": [
+"Poke Mart",
+"It has the same blue roof in every village. *Coming home is supposed to look like something.*"
+],
+"travel-root": [
+"Captain Wren and Gus",
+"*Captain Wren* flies. Her brother *Gus* builds railways. They haven't agreed on anything since childhood, except that *Corin Holloway still owes them a map*."
+],
+"travel-hull": [
+"Aircraft Parts",
+"Wren keeps a piece of every ship she has crashed. *It's a long shelf.*"
+],
+"travel-gyro": [
+"First Flight",
+"*'Don't look down,'* says Wren. *'No, do look down! That's the good part!'*"
+],
+"travel-engine": [
+"Start Your Engines",
+"Gus built the first one to boil soup. *It took the roof off.* Wren was delighted."
+],
+"travel-airship": [
+"Lighter Than Air",
+"From up here you can see the cracks. *They all point to the same place.*"
+],
+"travel-cargo": [
+"Air Freight",
+"It fed three villages in the *winter after the Gate cracked*. Wren didn't sleep for a week."
+],
+"travel-warship": [
+"Flying Fortress",
+"Wren swore she'd never fly one again. *Then she saw what was coming.*"
+],
+"travel-biplane": [
+"Cleared for Takeoff",
+"Painted on the side in small letters: *'To Maren. Back by supper. C.'*"
+],
+"travel-gyroscope": [
+"Fine Tuning",
+"Near the Gate, *up isn't always up*. This helps."
+],
+"travel-hopper": [
+"Water Landing",
+"Gus designed it. Wren refuses to admit it's *her favourite*."
+],
+"travel-economy": [
+"Budget Airline",
+"The seat is a crate. *The snack is also a crate.*"
+],
+"travel-scarlet": [
+"Red Ace",
+"Wren's mentor flew this one into the storm above the *Acropolis*. The storm gave it back. Only the plane."
+],
+"travel-civil": [
+"Frequent Flyer",
+"*'Anyone can fight,'* says Wren. *'Try getting forty people home for dinner.'*"
+],
+"travel-jet": [
+"Need for Speed",
+"Faster than sound, and faster than doubt. *Wren cried a little. She blames the wind.*"
+],
+"travel-guide": [
+"Railway Manual",
+"Gus wrote it himself. Chapter one is called *'Why Trains Are Better Than Planes'*."
+],
+"travel-track": [
+"Laying Track",
+"Two rails, always side by side, *never touching*. Gus says it isn't about his sister."
+],
+"travel-clockwork": [
+"Wind It Up",
+"Gus built it when he was nine. *It has never once been late.*"
+],
+"travel-cars": [
+"Coupled Up",
+"*'Nobody crosses the wilds alone,'* says Gus. *'That's why it's called a train.'*"
+],
+"travel-steam": [
+"Full Steam Ahead",
+"The first line ran straight past the Cursed Pyramid. *Passengers were told not to wave.*"
+],
+"travel-diesel": [
+"Modern Rail",
+"Loud, stubborn and dependable. *Wren says it reminds her of someone.*"
+],
+"travel-station": [
+"Next Stop",
+"There's a lamp on every platform for whoever is *still on their way*. One has Corin's name on it."
+],
+"travel-network": [
+"Railway Tycoon",
+"On the first ride between two towns, Wren took a window seat. *'All right,'* she said. *'It's a good view.'*"
+],
+"chisel": [
+"A Fresh Coat",
+"*'Same stone,'* says Mayor Odette, running a hand along the wall. *'It only needed somebody to look at it properly.'*"
+],
+"5816B0": [
+"The Gate Beyond the Badge",
+"You wake in tall grass with an *empty badge case* and one cracked badge. It shows a *gate*, and it is warm to the touch. // I'm *Professor Maren Holloway*. That badge was my brother's. *Corin* went looking for the gate it shows, and never came home. // Pokémon have been slipping into this world ever since. So have worse things. Get strong, stay fed, and help me learn why."
+],
+"11A55F": [
+"What Your Hands Must Know",
+"Corin always said a trainer who fumbles in the dark gets eaten in the dark. *Learn these* before the sun goes down."
+],
+"5EE6FE": [
+"The Lights on the Road",
+"Look for *Pokécenter* lamps on the road. Corin and I built the first one the summer before he left. Someone has kept every lamp burning since."
+],
+"2DC9D5": [
+"You Are Not Alone",
+"Other trainers woke up in the grass too. *Find them.* No one walks through the Gate alone."
+],
+"5B2BF2": [
+"Chapter One: The Cracked Badge",
+"Keep the badge close. When I hold it near the old maps, *eight notches* light up around its edge. Corin called them *Seals*. // We'll start small, Trainer. *Complete each quest* and I'll tell you what I know."
+],
+"7A7DAF": [
+"Stone Before Steel",
+"Corin set out with a stone axe and a bad sense of direction. You can do better. // Make a *stone pickaxe, axe and sword*."
+],
+"2B465F": [
+"Iron in the Hills",
+"The first page of Corin's journal has one line on it: *'Iron before anything.'* It's underlined twice. // Collect *8 iron ingots*. Nearly everything ahead of you needs them."
+],
+"7E6BB4": [
+"Seeds of an Old Craft",
+"Long before any factory, people hollowed out *apricorns* to make Poké Balls. The trees came through the cracks along with the Pokémon. // Find *red and white apricorn seeds* and start a small farm."
+],
+"46E0E6": [
+"First Harvest",
+"Farmers here say the trees hum on nights when the badge glows. I'd laugh, but I've heard it. // Pick *red and white apricorns* for your first Poké Balls."
+],
+"72617B": [
+"A Promise You Can Hold",
+"A Poké Ball isn't a cage. It's a *promise*: I will look after you. Corin made me say that aloud before he gave me mine. // Craft your first *Poké Ball*. The other chapters will help you along the way."
+],
+"571F9B": [
+"The First Friend",
+"You'll remember this one for the rest of your life. // *Catch your first Pokémon.* Choose it, or let it choose you."
+],
+"111A74": [
+"Learning to Stand",
+"The wild ones aren't cruel. They're *frightened*. Something on the far side of the cracks chased them here. // *Defeat 10 Pokémon* and grow stronger together."
+],
+"67A277": [
+"A Place to Mend",
+"Corin's next note is from a camp by a river. *'Fixed the healer. Slept well for once.'* // Craft a *Healing Machine* to rest your team, and a *PC* to store and manage your Pokémon."
+],
+"77F7F8": [
+"Room for the Road",
+"I found Corin's old pack on a fence post, neatly folded. He left it for whoever came next. That's *you*. // Craft a *backpack*. You can upgrade it as you travel."
+],
+"194F98": [
+"The Five Colours",
+"The oldest carving we have shows five trees around a gate: *yellow, green, blue, pink and black*. // Grow one of each. Collect all *five apricorns* and finish your orchard."
+],
+"51CBAC": [
+"Steel for the Seals",
+"The first notch on the badge has started to glow. We're running out of time to be careful. // Craft an *iron pickaxe, axe and sword*."
+],
+"667DA8": [
+"The Right Ball for the Night",
+"*'Don't throw the same ball at everything,'* Corin wrote. Many work best at a certain time, place or weather. // Craft *3 Ultra Balls, 3 Great Balls and 3 Love Balls*."
+],
+"44F5CF": [
+"Fire in the Dark",
+"Strangers become friends around a pot. It worked for Corin, and he could barely boil water. // Craft a red *Campfire Pot* and start cooking."
+],
+"2CED16": [
+"Something Sweet",
+"The badge went cold tonight for the first time in weeks. The children in the village asked for *cake*. I think we've earned a party. // Make *8 cakes and 4 Casteliacones*."
+],
+"2949A9": [
+"Stones That Remember",
+"These stones hold the moment the first crack opened: *the fire, the storm and the flood*. // Find a *Fire Stone, a Thunder Stone and a Water Stone*. They're used for evolution, armor and more."
+],
+"3C4811": [
+"A House in Order",
+"You own more than you can carry now. That's how you know you've stopped running and started *living* here. // Use Tom's Storage to link your chests: craft an *Inventory Connector, a Storage Terminal and an Inventory Cable*."
+],
+"245EFC": [
+"Open Skies",
+"*'They stay because the gate is open,'* Corin wrote. He meant the pasture. I think. // Craft a *Pasture* so your Pokémon can roam and guard your home."
+],
+"25B6FA": [
+"Chapter Two: What the Ground Keeps",
+"The Seals are older than any kingdom. If we want to know who made them, we have to *dig*. // Craft an *Archeology Table*."
+],
+"666C23": [
+"A Gentle Hand",
+"The people who built the Gate left messages in the dust. *Press too hard and you'll erase them.* // Craft a *Brush* and start excavating."
+],
+"2CD6EE": [
+"The Grumpy Stones",
+"Every ruin has the same scowling face carved over its door. I think it's a warning. Corin drew a moustache on his copy. // Explore ruins for a *Grumpy Dark Piece* and a *Deepslate Template*."
+],
+"7A57AA": [
+"Bones That Dream",
+"Some of the stones have *heartbeats*. Very slow ones. // Craft a *Monitor and a Fossil Analyzer*, the first two parts of the fossil machine."
+],
+"60429D": [
+"The Third Piece",
+"I've checked my numbers four times. If this works, we'll hear a voice *no one has heard* since the Seals were made."
+],
+"7406A8": [
+"The Witness",
+"It remembers the Gate. Watch it lower its head toward the desert and *growl*. // Restore a *Head Fossil* in the machine and raise a *Cranidos*."
+],
+"3C19E3": [
+"Sharpened",
+"The Cranidos won't stop staring at the horizon. I'd like you to be holding something *better* when we find out why. // Craft a *trimmed diamond sword and a trimmed diamond pickaxe*."
+],
+"3B8925": [
+"Clothed in Thunder",
+"*'Eight guardians hold eight Seals,'* the carving reads. *'They were kind once.'* // Something has twisted them. Craft the full *Thunder Stone armor* before you meet the first."
+],
+"250917": [
+"The First Seal: The Crystal Tide",
+"Deep in a *Lush Cave*, a gentle old crab was given the first Seal to carry on its back. The crystal kept growing. It doesn't know itself anymore. // Defeat the *Amethyst Crab* and set it free."
+],
+"6FAAC6": [
+"The Second Seal: The Coiled Priest",
+"The desert kings trusted their Seal to a serpent who could never be bribed. She still guards an empty throne. // Find the *Cursed Pyramid* in the desert and defeat *Wadjet*. Corin's bootprints lead inside."
+],
+"0D3FF6": [
+"The Badge Awakens",
+"*Two notches* burn on your badge, and your team feels it too. Something is waking up in all of you. // *Level up your Pokémon 50 times.*"
+],
+"3850A2": [
+"The World Underneath",
+"Corin's trail goes straight *down*. He believed the Gate's roots grow through every world, even the ones that never see the sun. // Build a portal and visit the *Undergarden*."
+],
+"1D212D": [
+"What the Water Whispers",
+"An old fisher swears she saw Corin last spring, sitting on the dock and talking to the sea. *'It answered him,'* she said. // *Reel in 25 Pokémon.* Listen while you wait."
+],
+"7FFFC2": [
+"The Third Seal: The Faithful Blade",
+"You left the pyramid with one Seal. There were *two*. The queen's champion has stood by her tomb so long that he forgot she died. // Return to the *Cursed Pyramid* and defeat the *Kobolediator*."
+],
+"5B9BA9": [
+"The Fourth Seal: The Furnace Heart",
+"They built this one from metal so it could never be tempted. *Nobody asked if it would be lonely.* // Go to the *Nether*, find its lair and defeat the *Netherite Monstrosity*."
+],
+"072101": [
+"Becoming",
+"*Four Seals.* Halfway. In the margin Corin wrote: *'We don't get stronger. We become who we already were.'* // *Evolve your Pokémon 100 times.*"
+],
+"3BA397": [
+"The Fifth Seal: The War That Never Ended",
+"The last army on earth built *The Harbinger* to protect its Seal. The army is dust. The order still stands. // Find the old war machine, wake it up and defeat it."
+],
+"167316": [
+"A Signal in the Static",
+"The Harbinger's core was still receiving. One voice, over and over: *'Maren, don't follow me.'* // That's Corin. He's *alive*. Get a *PokéNav* and help me trace him."
+],
+"44B27E": [
+"Lessons in Light",
+"You can't fight what's coming with instinct alone. The old masters pressed whole techniques into *discs of light*."
+],
+"3AC6D4": [
+"Chapter Three: The Bond",
+"There's a power that only wakes when a trainer and a Pokémon *trust each other completely*. The guardians had it once. It's why they were chosen. // *Mega Evolve 5 times* using Mega Stones."
+],
+"47F8BE": [
+"The Sixth Seal: The King Beneath",
+"Under the pyramid sleeps the thing it was built to *bury*. Corin's rope is still tied to the pillar. He went down. He didn't come back up this way. // Wake the *Ancient Remnant* and defeat it."
+],
+"3B667E": [
+"Crystal Light",
+"Six notches. The badge throws colours on the wall now, and Pokémon standing in them begin to *change*. // *Terastallize 5 times* in battle."
+],
+"4E3FFC": [
+"A Truer Shape",
+"Corin's hand is shaking on this page: *'The light isn't changing them. It's showing what the Gate sees.'* // *Terastallize once more* and look closely."
+],
+"267722": [
+"The Dragon at the Edge",
+"The seventh Seal lies past the end of the world, and something very old circles above it. The dragon isn't evil. It is *the lock on the door*. // Defeat the *Ender Dragon 5 times*. It always comes back."
+],
+"7FF81E": [
+"The Seventh Seal: The Last Sentry",
+"It was told to wait until its makers returned. It has counted *every single day*. // Search the *End* and defeat the *Ender Guardian*. Tell it that it can rest."
+],
+"5AF52D": [
+"Eight Thrones, Seven Eyes",
+"*'The eyes see the way,'* reads the last carving. Put them together and they all look at the same place: *a palace in the clouds*. // Collect the *Mech, Flame, Void, Monstrous, Desert, Cursed and Storm Eyes*."
+],
+"220007": [
+"The Eighth Seal: The Storm Empress",
+"She was the first guardian, and the one who loved this world the most. She has been holding the storm back *alone*. // Find the *Acropolis* high above a warm ocean and defeat *Scylla*. When she falls, the Gate will open."
+],
+"564588": [
+"Chapter Four: The Open Gate",
+"It's open. The light pouring out makes Pokémon grow as tall as *towers*. I can hear wings on the other side. // *Dynamax 5 times* and learn to stand in that light."
+],
+"167B4B": [
+"The Last Promise",
+"Corin left one more thing with the fisher, wrapped in his scarf. *'For the one who comes after me. Don't waste it.'* // Get a *Master Ball*. You'll know when to use it."
+],
+"7C39AF": [
+"The Old Ones Answer",
+"The legends are leaving their homes to stand between us and the Gate. They won't follow just anyone. *They'll follow you.* // *Catch 15 Legendary Pokémon.*"
+],
+"2D51F7": [
+"Beyond the Badge",
+"*Yveltal.* The Undoing. It isn't wicked. It's an ending that was locked away until it forgot how to be gentle. // Corin has been holding the Gate shut *from the inside* this whole time. *Capture Yveltal*, give the ending somewhere to rest, and bring my brother home. // The badge isn't cracked anymore, Trainer. Look at it. *It has your name on it.*"
+],
+"045A29": [
+"The Book of First Names",
+"This book was chained shut in the ruins. Every page is a *name*, and every name is listening. // The legends were here before the Seals. *Be polite.*"
+],
+"4BCA65": [
+"Uxie, Who Remembers",
+"When the world was new, Uxie opened its eyes and *knowledge* began. It keeps them closed now, out of kindness. Meet its gaze and you forget."
+],
+"76A332": [
+"Azelf, Who Dares",
+"Azelf sank to the bottom of the sea so that people would have to *want* something enough to go looking."
+],
+"29D4D1": [
+"Mesprit, Who Feels",
+"The first joy and the first grief were both Mesprit's. It sleeps in warm water, *dreaming for all of us*."
+],
+"18FE95": [
+"Groudon, Who Raised the Land",
+"It fell asleep angry. The ground above it is still *warm*."
+],
+"680F04": [
+"Kyogre, Who Filled the Sea",
+"It isn't angry with Groudon. It simply wanted *room*, and there was never enough."
+],
+"33D6D6": [
+"Rayquaza, Who Ended the Quarrel",
+"Two giants fought until the sky lost its patience. Rayquaza came down *once*, and both of them stopped."
+],
+"7B750B": [
+"Dialga, Whose Heart Is Time",
+"Time began the moment its heart started beating. Stand close to the altar and you'll feel your own heart try to *keep up*."
+],
+"74F57C": [
+"Palkia, Who Folds the World",
+"The Gate was cut into space itself, and Palkia has *never forgiven* whoever held the knife."
+],
+"067901": [
+"Giratina, the Banished",
+"One child of the first light was locked behind the world. Corin's note in the margin: *'So the Gate wasn't the first prison.'*"
+],
+"5B5BBB": [
+"Arceus, the First",
+"Before the First Name there was only quiet. The Seals, the Gate and the guardians were all made from *one thousand borrowed hands*."
+],
+"5BC524": [
+"Kyurem, the Empty Half",
+"When one dragon became two, something was *left over*. It has been cold ever since."
+],
+"025AE0": [
+"Zekrom, the Ideal",
+"Two brothers raised one dragon and wanted different futures. Zekrom chose the brother with a *dream*."
+],
+"63622F": [
+"Reshiram, the Truth",
+"Reshiram chose the brother who wanted to see the world *as it really is*. Neither of them was wrong."
+],
+"57CC60": [
+"Thundurus, the Storm's Temper",
+"Farmers curse it in summer and miss it in the *dry years*. You've read far enough in the Book for it to notice you."
+],
+"02B7B2": [
+"Yveltal, the Undoing",
+"This page is burned at the edges. One line survives: *'Not evil. Only the end.'*"
+],
+"0D855C": [
+"Mew, the First Laugh",
+"The scribes argued for a century about whether Mew was real. Someone had drawn *a tiny paw print* next to every argument."
+],
+"7A0FF4": [
+"Regigigas, Who Pulled the Continents",
+"It dragged the lands into place with ropes and then sat down to *rest for a moment*. That was a very long time ago."
+],
+"1656F4": [
+"Necrozma, the Stolen Light",
+"It wasn't always dark. Something *took its light*, and it has been asking for it back ever since."
+],
+"121903": [
+"The Unbreakable Vow",
+"The Book says a Master Ball never fails because the one who throws it has *already decided*."
+],
+"7BDE5B": [
+"Darkrai, the Quiet Dark",
+"It gives nightmares without meaning to, so it lives far away from everyone. *It would like a visitor.*"
+],
+"154C14": [
+"The Red Chain",
+"Forged from knowledge, feeling and will. It can bind a god. *The Book asks you not to enjoy it.*"
+],
+"2FE3CD": [
+"Captain Rusk's Trunk",
+"*Captain Rusk* held a title for nine years and lost it in one afternoon. He kept the trunk. *'Every item in here saved me once,'* he says. *'Learn them all.'*"
+],
+"09E58E": [
+"-",
+"Rusk's first Pokémon hatched beside this egg. *He was never lucky before that.*"
+],
+"205B9C": [
+"-",
+"*'Run with weights and one day you'll fly.'* He made his whole team run the coast."
+],
+"446952": [
+"-",
+"It hugs like a friend and *trains like an enemy*."
+],
+"30287D": [
+"-",
+"The leather has teeth marks in it. *Rusk smiles and won't say whose.*"
+],
+"0D63A3": [
+"-",
+"Heavy as a promise. *Wear it anyway.*"
+],
+"1D75DB": [
+"-",
+"Look through it long enough and you start seeing battles *before they happen*."
+],
+"0E205C": [
+"-",
+"Rusk carried it up a mountain. *His team carried him down.*"
+],
+"77E428": [
+"-",
+"His mother sewed it. *'Plain things last,'* she told him. They do."
+],
+"0B56D1": [
+"-",
+"Earned, never bought. *Except this one. Rusk is honest about it.*"
+],
+"10BACB": [
+"-",
+"A gift from a bird that *beat him twice*."
+],
+"1D0298": [
+"-",
+"He found it in his boot. *After putting on the boot.*"
+],
+"65A982": [
+"-",
+"Taken from the campfire on the night his team became a *family*."
+],
+"333038": [
+"-",
+"It arrived with no sender. *It's always a little cold.*"
+],
+"0D3BE3": [
+"-",
+"He threw it at a problem once. *The problem moved.*"
+],
+"180651": [
+"-",
+"It has been about to sprout for thirty years. *Any day now.*"
+],
+"0C8CD6": [
+"-",
+"Filled at the dock where Corin *talked to the sea*."
+],
+"314BB0": [
+"-",
+"It gets everywhere. *Rusk still finds it in his moustache.*"
+],
+"637DAE": [
+"-",
+"The dragon left it behind *on purpose*. That's how you know it's a gift."
+],
+"371ED3": [
+"-",
+"It was already old when the *first Seal* was made."
+],
+"00E8A9": [
+"-",
+"Rusk wore it to leave the stadium the day he lost. *Nobody saw him cry.*"
+],
+"6FDEB4": [
+"-",
+"Two loops, one string. He tied it with someone. *She has the other half.*"
+],
+"424DA9": [
+"-",
+"*'The secret of my nine years? Snacks.'*"
+],
+"34DB22": [
+"-",
+"It has one more breath in it. *Sometimes one is all you need.*"
+],
+"69B78B": [
+"-",
+"It almost never works. *Rusk still believes in it.*"
+],
+"7EC071": [
+"-",
+"Only a fool would hold this. *Or someone with a plan.*"
+],
+"0D044B": [
+"-",
+"Pain, used carefully, becomes *fuel*. Rusk says to be very sure."
+],
+"0D75A0": [
+"-",
+"It fell from a clear sky on his *worst day*."
+],
+"2C10AA": [
+"-",
+"Scraped from a guardian's armor. *It rang for an hour.*"
+],
+"20F260": [
+"-",
+"Fast feet and *one idea*. Choose the right idea."
+],
+"0CD8C6": [
+"-",
+"He outgrew it in his third year. *He tells everyone.*"
+],
+"3EFB63": [
+"-",
+"He can't read without them. *He tells no one.*"
+],
+"5837E8": [
+"-",
+"For the trainer who has finally done *the reading*."
+],
+"78AC97": [
+"-",
+"It fits any head. *That's the danger of it.*"
+],
+"09BE8A": [
+"-",
+"You don't have to become anything else *to be enough*."
+],
+"2B677C": [
+"-",
+"Sharp, patient and *aimed*."
+],
+"70EA00": [
+"-",
+"Rusk carries it in the sunshine. *He has met Kyogre.*"
+],
+"7DA065": [
+"-",
+"*'Never let anyone tell you what you are.'* It's engraved on the back."
+],
+"0D20CF": [
+"-",
+"From a grand hotel that *isn't there anymore*. The bell still rings."
+],
+"528678": [
+"-",
+"One punch, thrown *with your whole heart*."
+],
+"206FD7": [
+"-",
+"No tricks and no retreat. *Just walk forward.*"
+],
+"2B53D4": [
+"-",
+"It makes them hesitate. *Half a second is a long time.*"
+],
+"4702D2": [
+"-",
+"See one thing *perfectly*, and nothing else at all."
+],
+"1F9A7E": [
+"-",
+"It was straight when he put it *in the trunk*."
+],
+"0F9518": [
+"-",
+"Worn in every photograph since *the afternoon he lost*."
+],
+"670355": [
+"-",
+"It points at the *Gate* now, wherever you stand. It used to point north."
+],
+"02C8D1": [
+"-",
+"One pinch, and the shapeless thing *remembers how to run*."
+],
+"528997": [
+"-",
+"For anyone who is happy *exactly as they are*."
+],
+"2CB4B3": [
+"-",
+"From Corin's notebook: *'The storm didn't change it. The storm asked, and it said yes.'*"
+],
+"427979": [
+"-",
+"*'Found at sunrise beside a stranger's grave. It felt like a second chance.'*"
+],
+"316E27": [
+"-",
+"*'It burns, but only as much as you're ready for.'*"
+],
+"425E9B": [
+"-",
+"*'You can hear the sea in it. I listened until dark.'*"
+],
+"603F86": [
+"-",
+"*'Hold it up on a cloudy day. Trust me.'*"
+],
+"3CE537": [
+"-",
+"*'The forest pressed a whole summer into this.'*"
+],
+"27AC5E": [
+"-",
+"*'So sour that it grew wings to get away.'*"
+],
+"582F8C": [
+"-",
+"*'So sweet that it decided to stay for dessert.'*"
+],
+"671147": [
+"-",
+"*'One bite and there were two of them. I'm not hungry anymore.'*"
+],
+"3EA053": [
+"-",
+"*'Maren and I used to trade so they could grow. I travel alone now, so I built this.'*"
+],
+"50F00A": [
+"-",
+"*'It wore the crown for an hour, then looked at me as if I'd kept it waiting.'*"
+],
+"1A5DFD": [
+"-",
+"*'Woven by someone with cold fingers and a kind heart.'*"
+],
+"671038": [
+"-",
+"*'It started giving me advice. Worse, the advice was good.'*"
+],
+"7B78B4": [
+"-",
+"*'Armor is only a decision that you make once.'*"
+],
+"2CCBFD": [
+"-",
+"*'Older than swords. It knew what to do with its hands.'*"
+],
+"2BADE3": [
+"-",
+"*'It shielded me from a rockslide, then looked embarrassed about it.'*"
+],
+"3EC847": [
+"-",
+"*'She'd carried a stone for months. I gave her a better one.'*"
+],
+"7E5796": [
+"-",
+"*'A whirlpool took my hat. It brought the hat back, much larger.'*"
+],
+"76B87B": [
+"-",
+"*'Do not lick it. I am writing this with my left hand.'*"
+],
+"0C08F1": [
+"-",
+"*'My eyebrows will grow back. Probably.'*"
+],
+"380FEB": [
+"-",
+"*'Something down there has teeth like this. It came up to say hello.'*"
+],
+"2CF37A": [
+"-",
+"*'The same shell, but it dreamed of ribbons.'*"
+],
+"34A833": [
+"-",
+"*'A knight needs a helmet. It didn't ask whose.'*"
+],
+"346747": [
+"-",
+"*'Somebody made it by hand. I hope they know that it's happy.'*"
+],
+"637170": [
+"-",
+"*'I don't know who wrote this disc. It laughs in its sleep now.'*"
+],
+"06569E": [
+"-",
+"*'It hung upside down over my tent all night, keeping watch.'*"
+],
+"79EF2E": [
+"-",
+"*'Give it this after midnight, and then count your belongings.'*"
+],
+"41BBDD": [
+"-",
+"*'Everyone called it ugly. It never once believed them.'*"
+],
+"5C950F": [
+"-",
+"*'It hears a voice from the other side. Lately, so do I.'*"
+],
+"07054A": [
+"-",
+"*'It smells like my mother's kitchen. I had to sit down for a while.'*"
+],
+"2904ED": [
+"-",
+"*'I had one bite. It was worth the lecture.'*"
+],
+"6E6175": [
+"-",
+"*'Cracked, poured out, and still offering me a cup.'*"
+],
+"4D6F65": [
+"-",
+"*'The maker's mark is real. The tea is haunted. Both are excellent.'*"
+],
+"5F8F30": [
+"-",
+"*'The seller promised it was a masterpiece. The ghost seemed content anyway.'*"
+],
+"43353B": [
+"-",
+"*'The potter waited two hundred years for someone to notice. I noticed.'*"
+],
+"2B79FA": [
+"-",
+"*'It spins when it's happy, so I danced too. Nobody was watching.'*"
+],
+"4E589E": [
+"-",
+"*'The old master burned this scroll. The words wouldn't burn.'*"
+],
+"12EEA5": [
+"-",
+"*'Hit like a river, it says. Never once. Always.'*"
+],
+"1F9E23": [
+"-",
+"*'The armor of someone who kept their word.'*"
+],
+"173346": [
+"-",
+"*'The armor of someone who couldn't. I was gentle with it.'*"
+],
+"42FFE6": [
+"-",
+"*'It held up the sky while I crossed the bridge.'*"
+],
+"6CCFEC": [
+"-",
+"*'It shone brighter whenever somebody was kind.'*"
+],
+"546114": [
+"-",
+"*'My hands went numb. My heart didn't.'*"
+],
+"77ACDC": [
+"-",
+"*'This one casts a shadow in the dark. I've stopped asking how.'*"
+],
+"0853DF": [
+"-",
+"*'It fell the same night the first crack opened. I don't think that's a coincidence.'*"
+],
+"7F0BA5": [
+"-",
+"*'We sat by the bog until the moon came up. I miss home.'*"
+],
+"hero-root": [
+"The Watcher's Fire",
+"Eight guardians held the Seals. The *others* were never asked. They only grew strong and cruel in the dark. *Thorne*, the last watcher of the Gate, has kept a list."
+],
+"hero-spark": [
+"A Spark",
+"*'Everyone starts as kindling,'* says Thorne, and hands you a stick for the fire."
+],
+"hero-calling": [
+"The Calling",
+"Thorne can tell what you'll become by *how you sit*. He won't say. He only smiles into the fire."
+],
+"hero-master": [
+"Forged",
+"The day comes when the fire moves away from *you*."
+],
+"hero-guard": [
+"A Shield Beside You",
+"Thorne had forty watchers once. *'I hired the first one because I was lonely,'* he admits."
+],
+"hero-revive": [
+"No One Left Behind",
+"There's one law at the watcher's fire, and it's older than the Gate: *you go back for them*."
+],
+"hero-frostmaw": [
+"The Sleeper in the Snow",
+"It only wanted to sleep. Then the cracks let the *warm wind* in."
+],
+"hero-umvuthi": [
+"The Sun Who Dances",
+"He told his people that he put the sun in the sky. *On some mornings, it does wait for him.*"
+],
+"hero-ferrous": [
+"The Iron Vow",
+"A knight swore to guard a door until relieved. Everyone who could relieve him has been dust for *six hundred years*."
+],
+"hero-lich": [
+"The Scholar's Last Winter",
+"Corin's first teacher wanted *one more year* to finish his book. He took it from everybody else."
+],
+"hero-warden": [
+"The Heart in the Deep",
+"It can't see you. It's listening to the one thing you can't stop doing. *Your heart.*"
+],
+"hero-gauntlet": [
+"The Hand Without a King",
+"When the Nether's king fell, his fist *kept fighting*."
+],
+"hero-blossom": [
+"The Garden Under Everything",
+"Old Bram asked for a cutting. *Thorne told him no. Twice.*"
+],
+"hero-wither": [
+"The Three-Headed Grief",
+"Nobody finds this one by accident. *You have to build it yourself.* Thorne says that's the saddest part."
+],
+"hero-obsidilith": [
+"The Pillar That Hungers",
+"The dragon had a rival once. It *lost its body* and kept its temper."
+],
+"hero-leviathan": [
+"The Drowned God",
+"A city sank so that this could stay asleep. The bells still ring down there *when it turns over*."
+],
+"hero-maledictus": [
+"The Traitor's Crown",
+"He was meant to be the ninth guardian. He asked what it *paid*."
+],
+"hero-ignis": [
+"The First Fire",
+"Every campfire in the world was lit from his. *He would like them back.*"
+],
+"hero-legend": [
+"The Last Name on the List",
+"Thorne crosses out the final line and hands you the pen. *'Your watch now,'* he says. For the first time in years, he sleeps."
+]
+}
+}
