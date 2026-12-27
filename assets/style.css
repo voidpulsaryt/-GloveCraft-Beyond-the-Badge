@@ -226,3 +226,4 @@ dialog{width:100vw!important;max-width:none!important;margin:auto 0 0!important;
 @media(prefers-reduced-motion:no-preference){.egg{animation:wob 2.6s ease-in-out infinite;transform-origin:50% 90%}}@keyframes wob{0%,62%,100%{transform:none}68%,80%{transform:rotate(-8deg)}74%,86%{transform:rotate(8deg)}}
 .em{list-style:none;padding:0;margin:6px 0 12px}.em li{padding:6px 0;border-bottom:1px solid #a8681a55}.em small{display:block;color:var(--dim)}.mates{display:flex;flex-wrap:wrap;gap:10px 14px;margin:14px 4px}
 .dr{list-style:none;padding:0;margin:8px 0}.dr li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #a8681a55}.dr li>b{margin-left:auto;color:var(--gold)}.dr .lv{min-width:66px;color:var(--dim)}#xt{min-height:900px}#xt:has(h3){min-height:0}
+/* Money lives in Menu: it never fits next to a long player name */nav a[href="money"]{display:none}
