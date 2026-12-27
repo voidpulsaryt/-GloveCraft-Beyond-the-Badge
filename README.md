@@ -28,3 +28,7 @@ A fan project by GloveCraft. Not affiliated with or endorsed by Mojang, Microsof
 - **New server address?** Change it in `data/site.json`, run `python3 tools/build.py`, and push. If the mod has its own port, set `BADGELINK_URL` in Vercel, such as `http://1.2.3.4:8100`.
 - `data/quest-ids.json` matches the quest book's ids to the names and tick boxes here. Remake it when quests change.
 - **Secret key:** type `/badgelink key` in game as an op, copy the value into Vercel as `BADGELINK_KEY`, and redeploy. After that, only this site can ask the mod for anything.
+
+## Breeding, drops and moves
+- `data/breed.json`, `data/drops.json` and `data/moves.json` come from the running game. Remake them with `tools/gamedata.py` when Cobblemon or its add-ons change.
+- Breeding times and shiny odds on the page match the default settings of Brecher's Breeding 1.3.0. If the server's settings change, edit the page text in `tools/build.py`.

@@ -28,6 +28,18 @@ function list(){
   $('dex').innerHTML=L.slice(0,shown).map(p=>{const w=at(p,pl);return`<button class="mon" data-id="${esc(p.id)}" style="--c:${C[p.t[0]]||'#666'}">${scene(w&&w[0])}<i>${p.n>1025?'New':'#'+String(p.n).padStart(4,'0')}${caught.has(p.id)?' · caught':''}</i><b>${esc(p.name)}</b><span>${types(p.t)}</span><em>${w?`${esc(w[0])}${w[1]!=='Land'?`, ${esc(w[1].toLowerCase())}`:''}<br>${one(w[2])}${w[4]?`<br>${esc(w[4])}`:''}`:esc(p.f.length?'From '+p.f[0]:p.pre?'Evolves from '+by[p.pre].name:'Not found in the wild')}</em></button>`}).join('')||'<p>No Pokémon match those filters. Clear one and try again.</p>';
   $('more').hidden=L.length<=shown;
 }
+// breeding, drops and moves load the first time a card opens
+let more=null;const extra=()=>more||=Promise.all(['breed','drops','moves'].map(f=>fetch(`data/${f}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}))).catch(e=>{more=null;throw e});
+const EG={amorphous:'Amorphous',bug:'Bug',ditto:'Ditto',dragon:'Dragon',fairy:'Fairy',field:'Field',flying:'Flying',grass:'Grass',human_like:'Human-Like',mineral:'Mineral',monster:'Monster',undiscovered:'Undiscovered',water_1:'Water 1',water_2:'Water 2',water_3:'Water 3'};
+const mins=m=>`${Number.isInteger(m)?m:m.toFixed(1)} minutes`,pc=v=>(v>=10?Math.round(v):v>=1?v.toFixed(1):v.toFixed(2))+'%';
+async function fill(p){
+  let x;try{x=await extra()}catch{const e=$('xt');if(e)e.innerHTML='<p>Drops and moves didn’t load. Close this and try again.</p>';return}
+  const e=$('xt');if(!e||e.dataset.of!==p.id)return;const b=x[0][p.id],d=x[1][p.id]||[],M=x[2].m,l=(x[2].l[p.id]||[]).filter(v=>M[v[1]]),no=b.g.includes('undiscovered');
+  e.innerHTML=`<h3>What it drops</h3>${d.length?`<ul class="dr">${d.map(([n,c,a,z])=>`<li><a href="drops?item=${encodeURIComponent(n).replace(/%20/g,'+')}">${esc(n)}</a>${z>1?` <small>${a===z?a:`${a} to ${z}`}</small>`:''}<b>${pc(c)}</b></li>`).join('')}</ul><p><small>The chance each time you beat a wild one.</small></p>`:'<p>Nothing.</p>'}
+  <h3>Breeding</h3><dl><dt>Egg groups</dt><dd>${no?'None. It can’t breed':b.g.map(g=>EG[g]||g).join(' and ')}</dd><dt>Gender</dt><dd>${b.f<0?'None':b.f===0?'Always male':b.f===100?'Always female':`${b.f}% female`}</dd>${no||p.id==='ditto'?'':`<dt>Egg hatches</dt><dd>${esc(by[b.b].name)}, in ${mins(x[0][b.b].c/2)}</dd>`}</dl>${no?'':`<p><a class="btn quiet" href="breeding?a=${esc(p.id)}">See who it can breed with</a></p>`}
+  <h3>Training</h3><dl><dt>Abilities</dt><dd>${[...b.a.map(esc),...b.h.filter(h=>!b.a.includes(h)).map(h=>esc(h)+' (hidden)')].join('<br>')}</dd><dt>Catch rate</dt><dd>${b.k} of 255</dd>${b.v.length?`<dt>EVs for beating it</dt><dd>${b.v.map(([s,n])=>`${n} ${esc(s)}`).join(', ')}</dd>`:''}</dl>
+  ${l.length?`<details><summary>Moves it learns</summary><ul class="dr">${l.map(([n,k])=>`<li><small class="lv">${n<=0?'Evolving':n===1?'Start':'Level '+n}</small><span>${esc(M[k][0])}</span> ${types([M[k][1]])}<b>${M[k][3]||''}</b></li>`).join('')}</ul><p><small>The number is the move’s power.</small></p></details>`:''}`;
+}
 function open(id){
   const p=by[id];if(!p)return;const link=i=>`<a href="#${esc(i)}">${esc(by[i].name)}</a>`;
   const chain=[p.pre?`Evolves from ${link(p.pre)}.`:'',...p.ev.map(e=>`Evolves into ${link(e[0])}${e[1]?` (${esc(e[1])})`:''}.`)].filter(Boolean).join('<br>');
@@ -35,7 +47,7 @@ function open(id){
   <div class="in"><div class="acts"><button id="got" class="quiet">${caught.has(p.id)?'Caught. Undo':'Mark as caught'}</button>${p.w.length?`<button id="want" class="quiet">${BTB.hunt.has(p.id)?'On your hunt list. Remove':'Add to hunt list'}</button>`:''}<button class="quiet" data-copy="${esc(location.origin+location.pathname+'#'+p.id)}">Copy link</button></div>
   <dl><dt>Rarity</dt><dd>${esc(rar(p))}${p.k?', '+esc(p.k):''}</dd>${p.lv?`<dt>Wild level</dt><dd>${p.lv[0]===p.lv[1]?p.lv[0]:p.lv.join(' to ')}</dd>`:''}${p.f.length?`<dt>Restore from</dt><dd>${p.f.map(esc).join('<br>')}</dd>`:''}${p.a?'<dt>Alpha</dt><dd>Can appear as a stronger alpha</dd>':''}</dl>${chain?`<p>${chain}</p>`:''}
   <h3>Where to find it</h3>${p.w.length?`<table class="stack"><thead><tr><th>Place</th><th>How</th><th class="num">Chance</th></tr></thead><tbody>${p.w.slice(0,14).map(w=>`<tr><td data-l="Place"><b>${esc(w[0])}</b></td><td data-l="How">${esc([w[1],w[3]&&w[3]+' only',w[4]].filter(Boolean).join(' · '))}</td><td data-l="Chance" class="num">${pct(w[2])}<br><small>${one(w[2])}</small></td></tr>`).join('')}</tbody></table>${p.w.length>14?`<p class="lead">Plus ${p.w.length-14} more spots with lower odds.</p>`:''}`:`<p>${p.pre?'It doesn’t appear in the wild. Evolve '+link(p.pre)+' to get one.':p.f.length?'It doesn’t appear in the wild. Restore it with the item above.':'It doesn’t appear in the wild on this server right now.'}</p>`}
-  <h3>In battle</h3><div class="mt">${hits(p.t)}</div><h3>Base stats</h3><div class="st">${p.s.map((v,i)=>`<span>${ST[i]}</span><u><s style="width:${Math.min(100,v/1.8)}%"></s></u><b>${v}</b>`).join('')}</div></div>`;
+  <h3>In battle</h3><div class="mt">${hits(p.t)}</div><h3>Base stats</h3><div class="st">${p.s.map((v,i)=>`<span>${ST[i]}</span><u><s style="width:${Math.min(100,v/1.8)}%"></s></u><b>${v}</b>`).join('')}</div><div id="xt" data-of="${esc(p.id)}"><p>Loading drops and moves.</p></div></div>`;fill(p);
   $('got').onclick=()=>{BTB.flip('caught',p.id);open(id)};if($('want'))$('want').onclick=()=>{BTB.flip('hunt',p.id);open(id)};
   if(!$('card').open)$('card').showModal();$('card').scrollTop=0;
 }
