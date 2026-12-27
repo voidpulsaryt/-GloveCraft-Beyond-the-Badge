@@ -6,7 +6,8 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#
 const cap=s=>s.replace(/\b\w/g,c=>c.toUpperCase());
 const pct=v=>(v>=1?v.toFixed(1):v>=.01?v.toFixed(2):v>=.0001?v.toFixed(4):v.toFixed(6))+'%';
 const one=v=>{const n=100/v;if(n<1.5)return'most spawns there';const d=10**Math.max(0,Math.floor(Math.log10(n))-1);return'1 in '+(Math.round(n/d)*d).toLocaleString('en-US')};
-const types=t=>t.map(x=>`<span class="ty" style="--c:${C[x]||'#666'}">${esc(x)}</span>`).join(' ');
+const TI=Object.keys(C);let AR=[];const scene=(a,c='')=>AR.includes(a)?`<i class="scene ${c}" style="--a:${AR.indexOf(a)}"></i>`:`<i class="scene none ${c}"></i>`;
+const types=t=>t.map(x=>`<span class="ty" style="--c:${C[x]||'#666'};--t:${TI.indexOf(x)}">${esc(x)}</span>`).join(' ');
 let D=[],by={},shown=60;const caught={has:i=>BTB.caught.has(i),get size(){return BTB.caught.size}};
 // attacker: [strong against, weak against, no effect on]
 const EFF={normal:['','rock steel','ghost'],fire:['grass ice bug steel','fire water rock dragon',''],water:['fire ground rock','water grass dragon',''],electric:['water flying','electric grass dragon','ground'],grass:['water ground rock','fire grass poison flying bug dragon steel',''],ice:['grass ground flying dragon','fire water ice steel',''],fighting:['normal ice rock dark steel','poison flying psychic bug fairy','ghost'],poison:['grass fairy','poison ground rock ghost','steel'],ground:['fire electric poison rock steel','grass bug','flying'],flying:['grass fighting bug','electric rock steel',''],psychic:['fighting poison','psychic steel','dark'],bug:['grass psychic dark','fire fighting poison flying ghost steel fairy',''],rock:['fire ice flying bug','fighting ground steel',''],ghost:['psychic ghost','dark','normal'],dragon:['dragon','steel','fairy'],dark:['psychic ghost','fighting dark fairy',''],steel:['ice rock fairy','fire water electric steel',''],fairy:['fighting dragon dark','fire poison steel','']};
@@ -24,13 +25,13 @@ function list(){
   if(s==='hard')L.sort((a,b)=>(ch(a)<0)-(ch(b)<0)||ch(a)-ch(b));
   if(s==='stats')L.sort((a,b)=>b.s.reduce((x,y)=>x+y)-a.s.reduce((x,y)=>x+y));
   $('count').textContent=`${L.length.toLocaleString('en-US')} Pokémon${caught.size?`, ${caught.size} marked as caught`:''}`;
-  $('dex').innerHTML=L.slice(0,shown).map(p=>{const w=at(p,pl);return`<button class="mon" data-id="${esc(p.id)}" style="--c:${C[p.t[0]]||'#666'}"><i>${p.n>1025?'New':'#'+String(p.n).padStart(4,'0')}${caught.has(p.id)?' · caught':''}</i><b>${esc(p.name)}</b><span>${types(p.t)}</span><em>${w?`${esc(w[0])}${w[1]!=='Land'?`, ${esc(w[1].toLowerCase())}`:''}<br>${one(w[2])}${w[4]?`<br>${esc(w[4])}`:''}`:esc(p.f.length?'From '+p.f[0]:p.pre?'Evolves from '+by[p.pre].name:'Not found in the wild')}</em></button>`}).join('')||'<p>No Pokémon match those filters. Clear one and try again.</p>';
+  $('dex').innerHTML=L.slice(0,shown).map(p=>{const w=at(p,pl);return`<button class="mon" data-id="${esc(p.id)}" style="--c:${C[p.t[0]]||'#666'}">${scene(w&&w[0])}<i>${p.n>1025?'New':'#'+String(p.n).padStart(4,'0')}${caught.has(p.id)?' · caught':''}</i><b>${esc(p.name)}</b><span>${types(p.t)}</span><em>${w?`${esc(w[0])}${w[1]!=='Land'?`, ${esc(w[1].toLowerCase())}`:''}<br>${one(w[2])}${w[4]?`<br>${esc(w[4])}`:''}`:esc(p.f.length?'From '+p.f[0]:p.pre?'Evolves from '+by[p.pre].name:'Not found in the wild')}</em></button>`}).join('')||'<p>No Pokémon match those filters. Clear one and try again.</p>';
   $('more').hidden=L.length<=shown;
 }
 function open(id){
   const p=by[id];if(!p)return;const link=i=>`<a href="#${esc(i)}">${esc(by[i].name)}</a>`;
   const chain=[p.pre?`Evolves from ${link(p.pre)}.`:'',...p.ev.map(e=>`Evolves into ${link(e[0])}${e[1]?` (${esc(e[1])})`:''}.`)].filter(Boolean).join('<br>');
-  $('card').innerHTML=`<div class="top" style="--c:${C[p.t[0]]||'#666'}"><form method="dialog"><button aria-label="Close">Close</button></form><i>${p.n>1025?'New to this server':'#'+String(p.n).padStart(4,'0')+' · Generation '+p.g}</i><h2>${esc(p.name)}</h2><p>${types(p.t)}</p></div>
+  $('card').innerHTML=`<div class="top" style="--c:${C[p.t[0]]||'#666'}"><form method="dialog"><button aria-label="Close">Close</button></form><i>${p.n>1025?'New to this server':'#'+String(p.n).padStart(4,'0')+' · Generation '+p.g}</i><h2>${esc(p.name)}</h2><p>${types(p.t)}</p></div>${p.w.length?`<div class="sc">${scene(p.w[0][0],'wide')}<b>${esc(p.w[0][0])}</b></div>`:''}
   <div class="in"><div class="acts"><button id="got" class="quiet">${caught.has(p.id)?'Caught. Undo':'Mark as caught'}</button>${p.w.length?`<button id="want" class="quiet">${BTB.hunt.has(p.id)?'On your hunt list. Remove':'Add to hunt list'}</button>`:''}<button class="quiet" data-copy="${esc(location.origin+location.pathname+'#'+p.id)}">Copy link</button></div>
   <dl><dt>Rarity</dt><dd>${esc(rar(p))}${p.k?', '+esc(p.k):''}</dd>${p.lv?`<dt>Wild level</dt><dd>${p.lv[0]===p.lv[1]?p.lv[0]:p.lv.join(' to ')}</dd>`:''}${p.f.length?`<dt>Restore from</dt><dd>${p.f.map(esc).join('<br>')}</dd>`:''}${p.a?'<dt>Alpha</dt><dd>Can appear as a stronger alpha</dd>':''}</dl>${chain?`<p>${chain}</p>`:''}
   <h3>Where to find it</h3>${p.w.length?`<table class="stack"><thead><tr><th>Place</th><th>How</th><th class="num">Chance</th></tr></thead><tbody>${p.w.slice(0,14).map(w=>`<tr><td data-l="Place"><b>${esc(w[0])}</b></td><td data-l="How">${esc([w[1],w[3]&&w[3]+' only',w[4]].filter(Boolean).join(' · '))}</td><td data-l="Chance" class="num">${pct(w[2])}<br><small>${one(w[2])}</small></td></tr>`).join('')}</tbody></table>${p.w.length>14?`<p class="lead">Plus ${p.w.length-14} more spots with lower odds.</p>`:''}`:`<p>${p.pre?'It doesn’t appear in the wild. Evolve '+link(p.pre)+' to get one.':p.f.length?'It doesn’t appear in the wild. Restore it with the item above.':'It doesn’t appear in the wild on this server right now.'}</p>`}
@@ -40,7 +41,7 @@ function open(id){
 }
 const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(by[h])open(h);else if($('card').open)$('card').close()};
 fetch('data/pokedex.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  D=d;d.forEach(p=>by[p.id]=p);
+  D=d;d.forEach(p=>by[p.id]=p);AR=[...new Set(d.flatMap(p=>p.w.map(w=>w[0])))].sort();
   $('type').innerHTML+=Object.keys(C).map(t=>`<option value="${t}">${cap(t)}</option>`).join('');
   $('place').innerHTML+=[...new Set(d.flatMap(p=>p.w.map(w=>w[0])))].sort().map(x=>`<option>${esc(x)}</option>`).join('');
   const P=new URLSearchParams(location.search);for(const k of['type','gen','group','place','rarity','sort'])if(P.get(k))$(k).value=P.get(k);
