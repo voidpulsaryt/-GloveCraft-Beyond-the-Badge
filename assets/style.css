@@ -1,0 +1,26 @@
+/* Colours come from the server logo: violet banner, gold frame, teal gem. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#150e29);--soft:light-dark(#f3eefc,#21173d);--line:light-dark(#dcd1f2,#3a2b63);--ink:light-dark(#1d1436,#f4effe);--dim:light-dark(#5c5078,#b9abdb);--violet:#5a2eb3;--deep:#24134d;--gold:#ffc24b;--link:light-dark(#5a2eb3,#c9b0ff)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Jersey 10","Figtree",sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,68px)}h2{font-size:clamp(34px,5vw,46px)}h3{font-size:28px}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--link)}img{max-width:100%;height:auto;display:block}
+code,kbd{font:600 .92em ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:2px 7px;border-radius:5px;overflow-wrap:anywhere}kbd{border:1px solid var(--line);border-bottom-width:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1200px;margin:auto;padding-inline:max(5vw,16px)}.band{padding-block:clamp(36px,5vw,68px)}.tint{background:var(--soft)}
+.violet{background:var(--violet);color:#fff}.violet a{color:var(--gold)}.violet code,.violet kbd{background:var(--deep);border-color:#7d58cf}
+header{position:sticky;top:0;z-index:9;background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;gap:18px;height:60px}header b{font:400 27px/1 "Jersey 10",sans-serif;white-space:nowrap}
+header a{color:#fff;text-decoration:none}.brand{display:flex;gap:10px;align-items:center}.brand img{width:36px;border-radius:7px}
+nav{display:flex;overflow-x:auto;scrollbar-width:none;margin-left:auto}nav a{padding:18px 11px;white-space:nowrap;font-weight:600;font-size:15px;flex:none}nav a:hover{color:var(--gold)}nav a[aria-current]{color:var(--gold);box-shadow:inset 0 -4px var(--gold)}
+.btn,button{font:700 16px Figtree,sans-serif;min-height:46px;padding:10px 20px;border:0;border-radius:8px;background:var(--gold);color:#24134d;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.btn:hover,button:hover{background:#ffd580}.quiet{background:var(--soft);color:var(--ink)}.quiet:hover{background:var(--line)}
+.lead{font-size:19px;color:var(--dim)}.violet .lead{color:#e6dbff}
+.grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:28px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700;color:var(--dim)}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}.toc{display:flex;gap:8px;overflow-x:auto;padding-block:6px;margin-top:20px}.toc a{flex:none;padding:10px 14px;background:var(--soft);border-radius:8px;text-decoration:none;font-weight:600}.violet .toc a{background:var(--deep);color:#fff}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:18px}
+.ty{display:inline-block;padding:2px 9px;border-radius:5px;font-size:13.5px;font-weight:700;color:#fff;background:var(--c,#666);text-transform:capitalize}
+footer{background:var(--deep);color:#cbbdec;padding-block:36px;font-size:14.5px}footer a{color:var(--gold)}footer .wrap{display:grid;gap:22px;grid-template-columns:auto 1fr;align-items:center}footer img{width:110px}footer p{margin:0 0 .6em}
+@media(max-width:820px){header .wrap{display:block;height:auto;padding-top:10px}nav{margin:4px -16px 0;padding-inline:8px}nav a{padding:11px 10px}html{scroll-padding-top:110px}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0 2px 7.5em;text-align:left;display:flow-root;white-space:normal}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--dim);font-weight:600}.stack td:empty{display:none}footer .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
