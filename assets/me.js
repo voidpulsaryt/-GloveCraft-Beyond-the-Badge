@@ -26,7 +26,7 @@ async function show(){
   <div><h3>${t?esc(t.name):'Land'}</h3><dl class="res">${t?row('Mayor',t.youAreMayor?'You':esc(t.mayor))+row('Nation',t.nation&&esc(t.nation))+row('Residents',n(t.residents))+row('Town land',`${n(t.chunks)} of ${n(t.max)} chunks`)+row('Town bank',BTB.coins(t.bank))+row('Daily upkeep',BTB.coins(t.upkeep))+row('Bank lasts',t.upkeep?`${n(Math.floor(t.bank/t.upkeep))} days`:''):''}${p.claims?row('Your own land',`${n(p.claims.used)} of ${n(p.claims.max)} chunks`):''}${row('Homes',(p.homes||[]).map(h=>`<a href="map?w=${encodeURIComponent(h.world.replace('minecraft:',''))}&x=${h.x}&z=${h.z}">${esc(h.name)}</a>`).join(', '))}</dl>${t?'':'<p>You’re not in a town yet. <a href="towns">See how to join one</a>.</p>'}</div></div>
   ${next?`<h3 style="margin-top:20px">Quests you can do now</h3><ul class="nextq">${next}</ul>`:''}
   <div id="pcbox"></div>
-  <p style="margin-top:26px;color:var(--dim)">Only you can see this page. Updated ${BTB.ago(p.updated)}. ${d.hidden?'Your name is hidden from the rest of the site. Type <code>/site show</code> in game to undo it.':'Leaderboards and the map show your name. Type <code>/site hide</code> in game to hide it.'}</p>`;
+  <p style="margin-top:26px;color:var(--dim)">Only you can see this page. ${d.hidden?'':`Others see <a href="player?n=${encodeURIComponent(p.name)}">your player page</a>. `}Updated ${BTB.ago(p.updated)}. ${d.hidden?'Your name is hidden from the rest of the site. Type <code>/site show</code> in game to undo it.':'Leaderboards and the map show your name too. Type <code>/site hide</code> in game to hide it.'}</p>`;
   boxes();
   document.getElementById('so').onclick=async()=>{await BTB.signOut();door('You’re signed out.')};
 }
