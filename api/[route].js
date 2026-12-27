@@ -10,7 +10,7 @@ module.exports = async (req, res) => {
   else if (route === 'players') cache = 'public, max-age=0, s-maxage=2, stale-while-revalidate=4';
   else if (route === 'tile') {
     if (!/^[a-z0-9_]{1,60}$/.test(q.w || '') || !/^-?\d{1,6}\.-?\d{1,6}$/.test(q.t || '')) return say(400, { error: 'tile' });
-    path += `?w=${q.w}&t=${q.t}&far=${q.far === '1' ? 1 : 0}`; cache = 'public, max-age=3600, s-maxage=86400';
+    path += `?w=${q.w}&t=${q.t}` + (/^[012b]$/.test(q.l || '') ? `&l=${q.l}&k=${q.k === 'd' ? 'd' : 'c'}` : `&far=${q.far === '1' ? 1 : 0}`); cache = 'public, max-age=3600, s-maxage=86400';
   } else if (route === 'login') {
     if (req.method !== 'POST') return say(405, { error: 'method' });
     const code = String((req.body && req.body.code) || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (code.length !== 8) return say(403, { error: 'code' });
