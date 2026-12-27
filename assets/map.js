@@ -1,8 +1,11 @@
 // The live map. relief.js draws the land; this file moves the camera and puts names, players and marks on top.
 {
-const $=i=>document.getElementById(i),land=$('mapg'),c=$('mapc'),x=c.getContext('2d'),{esc}=BTB,P=new URLSearchParams(location.search),still=matchMedia('(prefers-reduced-motion:reduce)').matches,phone=()=>innerWidth<=820;
+const $=i=>document.getElementById(i),c=$('mapc'),x=c.getContext('2d'),{esc}=BTB,P=new URLSearchParams(location.search),still=matchMedia('(prefers-reduced-motion:reduce)').matches,phone=()=>innerWidth<=820;
 const NAME={overworld:'Overworld',the_end:'The End',the_nether:'The Nether'},plain=v=>String(v).replace('minecraft:','').replace(/[^a-z0-9_]/g,'_'),num=v=>v!==null&&v!==''&&isFinite(v)?+v:null,say=t=>$('mn').textContent=t,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-land.style.visibility='hidden';let R=null;try{R=Relief(land)}catch(e){console.warn('3D map off:',e.message)}
+let land=$('mapg');land.style.visibility='hidden';let R=null;
+// No WebGL 2, or a driver that can't run it: draw the same map with the processor instead
+const swap=()=>{const n=land.cloneNode(false);n.width=n.height=1;land.replaceWith(n);land=n;R=ReliefSoft(land);if(P.has('debug'))say('Simple renderer')};
+try{if(!P.has('simple'))R=Relief(land)}catch(e){console.warn('WebGL map off:',e.message)}if(!R)swap();
 let M=null,w=plain(P.get('w')||'overworld'),cx=0,cz=0,s=1.5,yaw=0,tilt=0,y0=64,W=0,H=0,me=null,ready=false,follow=null,glide=null,want={yaw:0,tilt:0},sun={clock:6000,weather:'clear'},day=1,wet=0,SH=[],F=new Map(),open=null,busy=false,stale=true,quality=1,last=0;
 const LEAN=.92,on=i=>$(i).checked,mineId=()=>me?.profile?.uuid,face=(id,n)=>'https://mc-heads.net/avatar/'+encodeURIComponent(id)+'/'+n;
 
@@ -55,7 +58,7 @@ function draw(now){
   const L=LV();if(L.length){R?relief(L,now):plainMap(L)}
   over(now);trim();
   $('needle').style.rotate=-yaw+'rad';
-  if(moving||F2)go();else if(R&&!still&&!flat()&&s>2&&!document.hidden)setTimeout(go,phone()?110:60);
+  if(moving||F2)go();else if(R&&!R.soft&&!still&&!flat()&&s>2&&!document.hidden)setTimeout(go,phone()?110:60);
 }
 let F2=false,box=null;
 function relief(L,now){
@@ -64,7 +67,7 @@ function relief(L,now){
   const T=L[top].T,g=T*(T*s<.75?2:1);
   // the box of land that could be on screen, plus some for shadows and for hills that lean into view
   const cos=Math.cos(tilt),pts=[[0,0],[W,0],[0,H],[W,H]].map(p=>ground(...p)),pad=24*g+(flat()?0:90*lean);let a0=Math.min(...pts.map(p=>p[0]))-pad,a1=Math.max(...pts.map(p=>p[0]))+pad,b0=Math.min(...pts.map(p=>p[1]))-pad,b1=Math.max(...pts.map(p=>p[1]))+pad;
-  let G=g;while((a1-a0)/G>R.max-4||(b1-b0)/G>R.max-4||(a1-a0)/G*((b1-b0)/G)>(phone()?3.2e6:9e6))G*=2;
+  let G=g;while((a1-a0)/G>R.max-4||(b1-b0)/G>R.max-4||(a1-a0)/G*((b1-b0)/G)>(R.area||(phone()?3.2e6:9e6)))G*=2;
   const q=box&&!stale&&box.g===G&&box.w0===w&&box.top===top&&a0>=box.ox&&b0>=box.oz&&a1<=box.ox+box.w*G&&b1<=box.oz+box.h*G;
   if(!q){
     const more=G*24;const ox=Math.floor((a0-more)/G)*G,oz=Math.floor((b0-more)/G)*G,gw=Math.min(R.max,Math.ceil((a1-ox+more)/G)),gh=Math.min(R.max,Math.ceil((b1-oz+more)/G));
@@ -81,7 +84,7 @@ function relief(L,now){
 function plainMap(L){const e=land.getContext('2d');if(!e)return;if(land.width!==W){land.width=W;land.height=H}e.fillStyle='#150d2a';e.fillRect(0,0,W,H);const top=s<.35&&L[1]?1:0;for(let i=L.length-1;i>=top;i--){const S=512*L[i].T;for(let a=Math.floor((cx-W/2/s)/S);(a*S-cx)*s<W/2;a++)for(let b=Math.floor((cz-H/2/s)/S);(b*S-cz)*s<H/2;b++){const o=tile(L[i],i,a+'.'+b);if(o){const[X,Y]=at(a*S,b*S);e.drawImage(o.pic,X,Y,S*s+1,S*s+1)}}}}
 const rgb=n=>[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255];
 // Towns are painted onto the ground itself, so they follow the hills when you tilt.
-function towns(G){if(!on('mt'))return[];const fill=[],line=[],k=Math.max(G,Math.ceil(2.4/s));for(const t of M.towns){const e=Object.entries(t.chunks).find(q=>plain(q[0])===w);if(!e)continue;const C=e[1],col=rgb(t.colour),S=new Set();for(let i=0;i<C.length;i+=2)S.add(C[i]+','+C[i+1]);for(let i=0;i<C.length;i+=2){const a=C[i],b=C[i+1],X=a*16,Y=b*16;fill.push([X,Y,16,16,...col,.24,false]);if(!S.has(a+','+(b-1)))line.push([X,Y,16,k,...col,1,true]);if(!S.has(a+','+(b+1)))line.push([X,Y+16-k,16,k,...col,1,true]);if(!S.has((a-1)+','+b))line.push([X,Y,k,16,...col,1,true]);if(!S.has((a+1)+','+b))line.push([X+16-k,Y,k,16,...col,1,true])}}return[...fill,...line]}
+function towns(G){if(!on('mt'))return[];const fill=[],line=[],k=Math.max(G,Math.ceil(3.4/s));for(const t of M.towns){const e=Object.entries(t.chunks).find(q=>plain(q[0])===w);if(!e)continue;const C=e[1],col=rgb(t.colour),S=new Set();for(let i=0;i<C.length;i+=2)S.add(C[i]+','+C[i+1]);for(let i=0;i<C.length;i+=2){const a=C[i],b=C[i+1],X=a*16,Y=b*16;fill.push([X,Y,16,16,...col,.32,false]);if(!S.has(a+','+(b-1)))line.push([X,Y,16,k,...col,1,true]);if(!S.has(a+','+(b+1)))line.push([X,Y+16-k,16,k,...col,1,true]);if(!S.has((a-1)+','+b))line.push([X,Y,k,16,...col,1,true]);if(!S.has((a+1)+','+b))line.push([X+16-k,Y,k,16,...col,1,true])}}return[...fill,...line]}
 
 function over(now){
   x.clearRect(0,0,W,H);HIT=[];if(!M)return;
@@ -176,7 +179,7 @@ let sig='';async function load(){
   if(!ready){if(!pick(w))pick(Object.keys(M.worlds)[0]);const a=num(P.get('x')),b=num(P.get('z')),z=num(P.get('s')),d=num(P.get('d'));cx=a??M.spawn[0];cz=b??M.spawn[1];if(z)s=clamp(z,.025,24);ready=true;if(d!==null&&!flat()&&R){want.yaw=yaw=d;lean(LEAN)}land.style.visibility='';lists();if(P.get('q')){$('mq').value=P.get('q');$('mg').requestSubmit()}}
   lists();const n=JSON.stringify([M.worlds[w],M.towns]);if(n!==sig){sig=n;stale=true}go();
 }
-land.addEventListener('webglcontextlost',e=>e.preventDefault());land.addEventListener('webglcontextrestored',()=>{Z.clear();BZ.clear();box=null;R.reset();redo()});
+let gone=0;land.addEventListener('webglcontextlost',e=>{e.preventDefault();gone=setTimeout(()=>{Z.clear();BZ.clear();box=null;swap();redo()},4000)});land.addEventListener('webglcontextrestored',()=>{clearTimeout(gone);Z.clear();BZ.clear();box=null;R.reset();redo()});
 new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);go()}).observe(c);
 // Slow phones get fewer dots while the map moves
 let slow=0;const pace=t0=>requestAnimationFrame(t=>{if(busy&&t-t0>45){if(++slow>14&&quality>.55){quality-=.15;slow=0}}else if(slow>0)slow-=.5;pace(t)});requestAnimationFrame(pace);

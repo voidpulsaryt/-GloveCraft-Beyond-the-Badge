@@ -1,7 +1,7 @@
 // Draws the land for the live map: sun, shadows, water and a tilted 3D view, all worked out from the survey pictures the server makes.
 // Step 1 lays the visible tiles out flat in memory (color + height). Step 2 lights them, or walks a ray through them when the map is tilted.
 window.Relief=function(cv){
-const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!gl)return null;
+const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})||cv.getContext('webgl2');if(!gl)return null;
 const LAY=`#version 300 es
 uniform vec4 R;uniform vec2 S;out vec2 u;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1);u=p;gl_Position=vec4((R.xy+p*R.zw)/S*2.-1.,0,1);}`;
 const LAYF=`#version 300 es
@@ -62,7 +62,7 @@ void main(){
   c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.13-Wet*.3);if(a.a<.95)c=mix(c,a.rgb,.72);
   c+=smoothstep(60.,200.,(h-Lo)/X)*.03;o=vec4(pow(clamp(c,0.,1.),vec3(.94)),1);
 }`;
-const make=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);const u={};return{p,u:n=>u[n]??=gl.getUniformLocation(p,n)}};
+const make=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)&&!gl.isContextLost())throw Error(gl.getProgramInfoLog(p)||'the graphics driver refused the map');const u={};return{p,u:n=>u[n]??=gl.getUniformLocation(p,n)}};
 let lay,lit,topp,te,fe,fb,tc,td,gw=0,gh=0,vao,blank;
 const tex=(filter,w,h,src)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,filter],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);if(src)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,src);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);return t};
 function init(){lay=make(LAY,LAYF);lit=make(FULL,LIT);topp=make(FULL,TOPF);fe=gl.createFramebuffer();te=null;vao=gl.createVertexArray();fb=gl.createFramebuffer();gw=gh=0;blank=tex(gl.NEAREST,1,1);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)}
