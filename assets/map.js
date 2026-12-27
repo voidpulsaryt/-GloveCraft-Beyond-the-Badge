@@ -171,7 +171,7 @@ let sig='';async function load(){
   try{const r=await fetch('api/map');if(!r.ok)throw r.status;M=await r.json()}
   catch(e){if(!M)say(e===404?'The map is turned off on the server.':'The map isn’t reachable right now. It comes back when the server is online.');return}
   if(!Object.values(M.worlds).some(k=>Object.keys(k.l?.[0]||k.tiles||{}).length))say('No land is drawn yet. It fills in as players explore.');$('mleft').textContent=M.left>50?`The server is still drawing older land. ${M.left.toLocaleString('en-US')} chunks to go.`:'';
-  if(!$('mw').children.length)$('mw').innerHTML=Object.keys(M.worlds).map(k=>`<button data-w="${esc(k)}">${esc(NAME[k]||k.replace(/_/g,' '))}</button>`).join('');
+  if(!$('mw').children.length)$('mw').innerHTML=Object.keys(M.worlds).sort((a,b)=>['overworld','the_nether','the_end'].indexOf(a)-['overworld','the_nether','the_end'].indexOf(b)).map(k=>`<button data-w="${esc(k)}">${esc(NAME[k]||k.replace(/_/g,' '))}</button>`).join('');
   document.querySelectorAll('.v2').forEach(e=>e.hidden=flat());
   if(!ready){if(!pick(w))pick(Object.keys(M.worlds)[0]);const a=num(P.get('x')),b=num(P.get('z')),z=num(P.get('s')),d=num(P.get('d'));cx=a??M.spawn[0];cz=b??M.spawn[1];if(z)s=clamp(z,.025,24);ready=true;if(d!==null&&!flat()&&R){want.yaw=yaw=d;lean(LEAN)}land.style.visibility='';lists();if(P.get('q')){$('mq').value=P.get('q');$('mg').requestSubmit()}}
   lists();const n=JSON.stringify([M.worlds[w],M.towns]);if(n!==sig){sig=n;stale=true}go();
