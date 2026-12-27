@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the site's HTML pages. Run from the repo root: python3 tools/build.py
 Edit the server address, links and page text below, then run it again."""
-import html,json,os
+import html,json,os,re
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IP='157.85.86.46:23094'
 DISCORD='https://discord.gg/jb76gMHmyr'
@@ -22,18 +22,22 @@ def toc(items): return '<div class="toc">'+''.join(f'<a href="#{i}">{t}</a>' for
 def page(name,title,desc,body,extra=''):
     nav=''.join(f'<a href="{n}.html"{" aria-current=page" if n==name else ""}>{t}</a>' for n,t in NAV)
     full='Cobblemon: Beyond the Badge' if name=='index' else f'{title} · Beyond the Badge'
-    open(f'{ROOT}/{name}.html','w',encoding='utf-8').write(f'''<!DOCTYPE html>
+    out=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{full}</title><meta name="description" content="{e(desc)}">
-<meta property="og:title" content="{full}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{SITE}{"" if name=="index" else name}"><meta property="og:url" content="{SITE}{"" if name=="index" else name}"><meta property="og:title" content="{full}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}img/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Jersey+10&display=swap"><link rel="stylesheet" href="assets/style.css"></head><body>
-<header><div class="wrap"><a class="brand" href="index.html"><img src="img/icon.png" alt="" width="36" height="36"><b>Beyond the Badge</b></a><nav aria-label="Main">{nav}</nav></div></header>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Jersey+10&display=swap"><link rel="stylesheet" href="assets/style.css"></head><body data-ip="{IP}">
+<header><div class="wrap"><a class="brand" href="index.html"><img src="img/icon.png" alt="" width="36" height="36"><b>Beyond the Badge</b></a><a id="stat" href="index.html#status" aria-live="polite"><i></i><span>Checking</span></a><nav aria-label="Main">{nav}</nav></div></header>
 <main>{body}</main>
-<footer><div class="wrap"><img src="img/glovecraft.webp" alt="GloveCraft" width="110" height="110"><div><p>Cobblemon: Beyond the Badge is a community Minecraft server run by GloveCraft. <a href="{DISCORD}">Join the Discord</a> or read the <a href="changelog.html">changelog</a>.</p><p>A fan project. Not affiliated with or endorsed by Mojang, Microsoft, Nintendo, Game Freak, Creatures, The Pokémon Company or the Cobblemon team.</p></div></div></footer>
+<footer><div class="wrap"><img src="img/glovecraft.webp" alt="GloveCraft" width="110" height="110"><div><p>Cobblemon: Beyond the Badge is a community Minecraft server run by GloveCraft. <a href="{DISCORD}">Join the Discord</a> or read the <a href="changelog.html">changelog</a>.</p><p>A fan project. Not affiliated with or endorsed by Mojang, Microsoft, Nintendo, Game Freak, Creatures, The Pokémon Company or the Cobblemon team. Live status by <a href="https://mcstatus.io">mcstatus.io</a>.</p></div></div></footer>
 <script>document.querySelector('nav [aria-current]')?.scrollIntoView({{inline:'center',block:'nearest'}})</script>
+<script src="assets/status.js"></script>
 {extra}</body></html>
-''')
+'''
+    # Clean links: GitHub Pages serves pokedex.html at /pokedex
+    out=re.sub(r'href="index\.html','href="./',out); out=re.sub(r'href="([a-z]+)\.html',r'href="\1',out)
+    open(f'{ROOT}/{name}.html','w',encoding='utf-8').write(out)
 
 def one(v):
     n=100/v
@@ -68,12 +72,13 @@ picks=''.join(f'<a class="shot" href="places.html#{i}"><img src="img/{i}.webp" a
 nq=sum(len(c['q']) for c in QUESTS)
 page('index','Home','A Cobblemon server with towns, trains, planes, RPG stats, 386 story quests and a searchable Pokédex with real spawn odds.',f'''
 <style>.hero{{position:relative;background:#160d30;color:#fff}}.hero img{{width:100%;height:min(74vh,46vw);min-height:560px;object-fit:cover;object-position:0 0}}.hero .over{{position:absolute;inset:auto 0 0;padding-block:120px 34px;background:linear-gradient(0deg,#160d30f2 45%,#160d3000)}}.hero h1{{font-size:clamp(40px,6vw,66px)}}.join{{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}}.join code{{font-size:18px;background:#fff;color:#24134d;padding:10px 16px}}
-.facts{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px}}.facts b{{display:block;font:400 62px/1 "Jersey 10",sans-serif;color:var(--gold)}}
+.facts{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px}}.facts b{{display:block;font:400 62px/1 "Jersey 10",sans-serif;color:var(--link)}}
 .shots{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr));gap:18px;margin-top:26px}}.shot{{text-align:center;text-decoration:none;color:inherit}}.shot img{{height:150px;width:100%;object-fit:contain}}
 .two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}}@media(max-width:700px){{.hero img{{height:auto;min-height:0;aspect-ratio:1}}.hero .over{{position:static;padding-block:18px 34px;background:none}}}}</style>
 <section class="hero"><picture><source media="(max-width:700px)" srcset="img/hero-small.webp"><img src="img/hero.webp" alt="Cobblemon: Beyond the Badge logo over a temple in a green valley" width="1920" height="1080"></picture>
 <div class="over"><div class="wrap"><h1>Catch them, then build the world around them</h1><div class="join"><code>{IP}</code><button id="copy" data-ip="{IP}">Copy address</button><a class="btn quiet" href="start.html">How to join</a><a class="btn quiet" href="{DISCORD}">Discord</a></div></div></div></section>
-{band(f'<div class="facts"><div><b>{len(DEX):,}</b>Pokémon in the Pokédex</div><div><b>{nq}</b>quests with story and coins</div><div><b>10</b>structures made for this server</div><div><b>20</b>bosses with gold rewards</div></div>','violet')}
+{band('<div id="status"><h2>Checking the server</h2><p>One moment.</p></div>','violet')}
+{band(f'<div class="facts"><div><b>{len(DEX):,}</b>Pokémon in the Pokédex</div><div><b>{nq}</b>quests with story and coins</div><div><b>10</b>structures made for this server</div><div><b>20</b>bosses with gold rewards</div></div>','tint')}
 {band(f"""<div class="two"><div><h2>Find any Pokémon</h2><p class="lead" style="margin-top:12px">The Pokédex lists where each one spawns here, with the real odds from the server’s own spawn table. Pick a place to see what lives there, and tick off what you’ve caught.</p><p><a class="btn" href="pokedex.html">Open the Pokédex</a></p></div><div>{table(['Popular searches',''],[['<a href="pokedex.html?group=legend&sort=easy">Legendaries, easiest first</a>','94'],['<a href="pokedex.html?group=starter">Starters</a>','27'],['<a href="pokedex.html?group=ub">Ultra Beasts and Paradox</a>',str(sum(p['k'] in('ultra beast','paradox') for p in DEX))],['<a href="pokedex.html?place=The+End&sort=easy">What spawns in the End</a>',str(sum(any(w[0]=='The End' for w in p['w']) for p in DEX))]],(1,))}</div></div>""")}
 {band(f'<h2>Ten places the maps forgot</h2><p class="lead" style="margin-top:12px">Each has its own loot, lore book and wild Pokémon.</p><div class="shots">{picks}</div><p style="margin-top:26px"><a class="btn" href="places.html">See all ten</a></p>','tint')}
 {band('<div class="two"><div><h3>Build a town</h3><p>Found a town, claim land, rent it out, then join other towns as a nation. Run a shop in the Market Square while you’re away.</p><p><a href="towns.html">Towns, money and shops</a></p></div><div><h3>Fly it or rail it</h3><p>Start with a pedal-powered gyrodyne and end in a fighter jet. Or lay track between two towns and run the trains.</p><p><a href="travel.html">Planes and trains</a></p></div><div><h3>Become a hero</h3><p>Spend XP on Strength, Dexterity, Vitality and Endurance, hire guards, and work through Thorne’s list of bosses.</p><p><a href="heroes.html">Stats and bosses</a></p></div></div>')}''',COPY)

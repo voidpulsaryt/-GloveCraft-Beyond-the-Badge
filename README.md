@@ -11,7 +11,7 @@ Website and wiki for the GloveCraft Cobblemon server: a searchable Pokédex with
 - **Pokédex behavior:** `assets/pokedex.js`
 - **Data:** `data/pokedex.json`, `data/quests.json` and `data/mods.json`
 
-To preview it, run `python3 -m http.server` in this folder and open http://localhost:8000.
+To preview it, run `python3 tools/preview.py` and open http://localhost:8000. It serves clean links such as `/pokedex` the way GitHub Pages does.
 
 ## Credits
 
