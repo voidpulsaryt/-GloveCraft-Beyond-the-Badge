@@ -1,11 +1,13 @@
 // The live map. relief.js draws the land; this file moves the camera and puts names, players and marks on top.
 {
-const $=i=>document.getElementById(i),c=$('mapc'),x=c.getContext('2d'),{esc}=BTB,P=new URLSearchParams(location.search),still=matchMedia('(prefers-reduced-motion:reduce)').matches,phone=()=>innerWidth<=820;
+const $=i=>document.getElementById(i),c=$('mapc'),{esc}=BTB,P=new URLSearchParams(location.search),still=matchMedia('(prefers-reduced-motion:reduce)').matches,phone=()=>innerWidth<=820;
 const NAME={overworld:'Overworld',the_end:'The End',the_nether:'The Nether'},plain=v=>String(v).replace('minecraft:','').replace(/[^a-z0-9_]/g,'_'),num=v=>v!==null&&v!==''&&isFinite(v)?+v:null,say=t=>$('mn').textContent=t,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 let land=$('mapg');land.style.visibility='hidden';let R=null;
 // No WebGL 2, or a driver that can't run it: draw the same map with the processor instead
-const swap=()=>{const n=land.cloneNode(false);n.width=n.height=1;land.replaceWith(n);land=n;R=ReliefSoft(land);if(P.has('debug'))say('Simple renderer')};
+const swap=()=>{const n=document.createElement('canvas');n.width=n.height=1;land.remove();land=n;R=ReliefSoft(land);if(P.has('debug'))say('Simple renderer')};
 try{if(!P.has('simple'))R=Relief(land)}catch(e){console.warn('WebGL map off:',e.message)}if(!R)swap();
+// Land, marks and names all end up in this one solid picture. A see-through layer on top left old name tags behind in some browsers.
+const x=c.getContext('2d',{alpha:false,willReadFrequently:!!R?.soft});
 let M=null,w=plain(P.get('w')||'overworld'),cx=0,cz=0,s=1.5,yaw=0,tilt=0,y0=64,W=0,H=0,me=null,ready=false,follow=null,glide=null,want={yaw:0,tilt:0},sun={clock:6000,weather:'clear'},day=1,wet=0,SH=[],F=new Map(),open=null,busy=false,stale=true,quality=1,last=0;
 const LEAN=.92,on=i=>$(i).checked,mineId=()=>me?.profile?.uuid,face=(id,n)=>'https://mc-heads.net/avatar/'+encodeURIComponent(id)+'/'+n;
 
@@ -33,7 +35,7 @@ function biomes(a,b){const id=w+'|'+a+'.'+b,v=M?.worlds[w]?.b?.[a+'.'+b];if(!v)r
 const biome=(X,Y)=>{const o=biomes(Math.floor(X/4096),Math.floor(Y/4096));if(!o)return null;const e=o.n[(Math.floor(Y/8)&511)*512+(Math.floor(X/8)&511)];return e?M.biomes[e-1]:null};
 
 // ---- camera. Tilted views lean back around the point in the middle of the screen.
-const stretch=()=>s<1?1+(1-Math.max(s,.1))*1.4:1;
+const stretch=()=>s<1?1+(1-Math.max(s,.1))*.35:1;
 const at=(X,Y,h=y0)=>{const a=X-cx,b=Y-cz,f=-a*Math.sin(yaw)+b*Math.cos(yaw);return[W/2+(a*Math.cos(yaw)+b*Math.sin(yaw))*s,H/2+(f*Math.cos(tilt)-(h-y0)*stretch()*Math.sin(tilt))*s]};
 const spot=(X,Y)=>{const h=tilt>.02?high(X,Y):null;return at(X,Y,h===null?y0:h+1)};
 const ground=(px,py)=>{const a=(px-W/2)/s,b=(py-H/2)/s/Math.cos(tilt);return[cx+a*Math.cos(yaw)-b*Math.sin(yaw),cz+a*Math.sin(yaw)+b*Math.cos(yaw)]};
@@ -58,7 +60,7 @@ function draw(now){
   const L=LV();if(L.length){R?relief(L,now):plainMap(L)}
   over(now);trim();
   $('needle').style.rotate=-yaw+'rad';
-  if(moving||F2)go();else if(R&&!R.soft&&!still&&!flat()&&s>2&&!document.hidden)setTimeout(go,phone()?110:60);
+  if(moving||F2)go();else if(R?.rough)setTimeout(()=>{if(R.rough){R.sharp=true;go()}},90);else if(R&&!R.soft&&!still&&!flat()&&s>2&&!document.hidden)setTimeout(go,phone()?110:60);
 }
 let F2=false,box=null;
 function relief(L,now){
@@ -87,14 +89,13 @@ const rgb=n=>[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255];
 function towns(G){if(!on('mt'))return[];const fill=[],line=[],k=Math.max(G,Math.ceil(3.4/s));for(const t of M.towns){const e=Object.entries(t.chunks).find(q=>plain(q[0])===w);if(!e)continue;const C=e[1],col=rgb(t.colour),S=new Set();for(let i=0;i<C.length;i+=2)S.add(C[i]+','+C[i+1]);for(let i=0;i<C.length;i+=2){const a=C[i],b=C[i+1],X=a*16,Y=b*16;fill.push([X,Y,16,16,...col,.32,false]);if(!S.has(a+','+(b-1)))line.push([X,Y,16,k,...col,1,true]);if(!S.has(a+','+(b+1)))line.push([X,Y+16-k,16,k,...col,1,true]);if(!S.has((a-1)+','+b))line.push([X,Y,k,16,...col,1,true]);if(!S.has((a+1)+','+b))line.push([X+16-k,Y,k,16,...col,1,true])}}return[...fill,...line]}
 
 function over(now){
-  x.clearRect(0,0,W,H);HIT=[];if(!M)return;
+  x.setTransform(c.width/W,0,0,c.height/H,0,0);x.globalAlpha=1;x.imageSmoothingEnabled=false;x.fillStyle='#1a1034';x.fillRect(0,0,W,H);if(land.width>1)x.drawImage(land,0,0,W,H);HIT=[];if(!M)return;
   if(on('mt'))for(const t of M.towns){const e=Object.entries(t.chunks).find(q=>plain(q[0])===w);if(!e)continue;const C=e[1],k=C.length/2;let mx=0,mz=0;for(let i=0;i<C.length;i+=2){mx+=C[i];mz+=C[i+1]}const[X,Y]=spot((mx/k+.5)*16,(mz/k+.5)*16);label(t.name,X,Y,'#'+t.colour.toString(16).padStart(6,'0')==='#000000'?'#fff':'#fff',3)}
   if(on('mpl')&&s>.12)for(const p of M.places||[])if(p.world===w){const[X,Y]=spot(p.x,p.z);mark(p.kind==='village'?'village':'place',X,Y,s>.6?p.name:'','#e4dcff',1,()=>card(p.x,p.z,p))}
   if(on('mwp')){if(w==='overworld')mark('spawn',...spot(...M.spawn),'Spawn','#ffc24b',2);for(const p of M.warps)if(plain(p.world)===w)mark('warp',...spot(p.x,p.z),p.name,'#8df0df')}
   if(on('mh'))for(const h of me?.profile?.homes||[])if(plain(h.world)===w)mark('home',...spot(h.x,h.z),h.name,'#ffc3dd');
   if(on('msh'))for(const h of SH){if(h.world!==w||h.x===undefined)continue;const[X,Y]=spot(h.x,h.z),r=Math.max(20,90*s),v=r*Math.cos(tilt);if(X<-r||Y<-r||X>W+r||Y>H+r)continue;x.fillStyle='#ffc24b1f';x.beginPath();x.ellipse(X,Y,r,v,0,0,7);x.fill();x.strokeStyle='#0f0820';x.lineWidth=6;x.stroke();x.strokeStyle='#ffc24b';x.lineWidth=3;x.setLineDash([12,8]);x.stroke();x.setLineDash([]);x.lineWidth=1;mark('shiny',X,Y,'Shiny '+h.name,'#ffc24b',5)}
   const mine=mineId();if(on('mp')){const all=[...F.values()];if(me?.spot&&me.online&&!F.has(mine))all.push(self());for(const f of all){if(f.world!==w)continue;const dx=f.x-f.ax,dz=f.z-f.az;if(!still&&Math.abs(dx)+Math.abs(dz)>.3){f.ax+=dx*.05;f.az+=dz*.05;go()}else{f.ax=f.x;f.az=f.z}
-    if(on('mtr')&&f.trail?.length>1){x.lineCap=x.lineJoin='round';let b=spot(f.ax,f.az);for(let i=f.trail.length-1;i>=0;i--){const a=spot(...f.trail[i]);x.globalAlpha=.75*(i+1)/f.trail.length;x.strokeStyle='#0f0820';x.lineWidth=6;x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke();x.strokeStyle=f.id===mine?'#4fe0c9':'#ffc24b';x.lineWidth=3;x.stroke();b=a}x.globalAlpha=1;x.lineWidth=1}
     let[X,Y]=(tilt>.02?at(f.ax,f.az,Math.max(high(f.ax,f.az)??y0,f.y===undefined?0:f.y-floor())):spot(f.ax,f.az)).map(Math.round),you=f.id===mine;if(X<-60||Y<-60||X>W+60||Y>H+60)continue;
     if(f.yaw!==undefined){const a=(f.yaw+90)*Math.PI/180+yaw*-1;x.save();x.translate(X,Y);x.rotate(a);x.fillStyle='#0f0820';x.beginPath();x.moveTo(37,0);x.lineTo(20,-13);x.lineTo(20,13);x.fill();x.fillStyle=you?'#4fe0c9':'#ffc24b';x.beginPath();x.moveTo(32,0);x.lineTo(21,-8);x.lineTo(21,8);x.fill();x.restore()}
     x.fillStyle='#0f0820';x.fillRect(X-19,Y-19,38,38);x.fillStyle=follow===f.id?'#fff':you?'#4fe0c9':'#ffc24b';x.fillRect(X-16,Y-16,32,32);x.fillStyle='#3a2873';x.fillRect(X-12,Y-12,24,24);if(f.img?.complete&&f.img.naturalWidth){x.imageSmoothingEnabled=false;x.drawImage(f.img,X-12,Y-12,24,24)}
@@ -122,7 +123,7 @@ c.addEventListener('dblclick',e=>zoom(2,e.offsetX,e.offsetY));
 c.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0016),e.offsetX,e.offsetY)},{passive:false});
 c.addEventListener('keydown',e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m){e.preventDefault();const a=m[0]*120/s,b=m[1]*120/s;fly((glide?.[0]??cx)+a*Math.cos(yaw)-b*Math.sin(yaw),(glide?.[1]??cz)+a*Math.sin(yaw)+b*Math.cos(yaw))}const k=e.key.toLowerCase();if(k==='+'||k==='=')zoom(1.4);if(k==='-')zoom(1/1.4);if(k==='t')$('m3').click();if((k==='q'||k==='e')&&tilt>.02){want.yaw+=k==='q'?-.4:.4;go()}if(k==='escape')shut()});
 let hover=null,wait=0;const soon=()=>{if(!wait)wait=setTimeout(()=>{wait=0;if(!hover||!M)return;const[a,b]=under(...hover),h=high(a,b),n=M.biomes&&biome(a,b);$('mxy').textContent=`X ${Math.floor(a)}${h!==null?`, Y ${h+floor()}`:''}, Z ${Math.floor(b)}${n?' · '+n[1]:''}`},60)};
-$('zi').onclick=()=>zoom(1.6);$('zo').onclick=()=>zoom(1/1.6);for(const i of['mt','mp','mwp','mh','msh','mpl','mtr','mb'])$(i).onchange=()=>{redo();try{localStorage.setItem('btb-layers',JSON.stringify(Object.fromEntries(['mt','mp','mwp','mh','msh','mpl','mtr','mb'].map(i=>[i,on(i)]))))}catch{}};
+$('zi').onclick=()=>zoom(1.6);$('zo').onclick=()=>zoom(1/1.6);for(const i of['mt','mp','mwp','mh','msh','mpl','mb'])$(i).onchange=()=>{redo();try{localStorage.setItem('btb-layers',JSON.stringify(Object.fromEntries(['mt','mp','mwp','mh','msh','mpl','mb'].map(i=>[i,on(i)]))))}catch{}};
 try{for(const[k,v]of Object.entries(JSON.parse(localStorage.getItem('btb-layers')||'{}')))if($(k))$(k).checked=v;$('mlight').value=localStorage.getItem('btb-light')||'live'}catch{}
 $('mlight').onchange=()=>{try{localStorage.setItem('btb-light',$('mlight').value)}catch{}go()};
 $('m3').onclick=()=>{if(!R||flat())return say(R?'3D needs Badge Link 2 on the server.':'Your browser can’t show the 3D view.');lean(want.tilt>.05?0:LEAN)};$('mcomp').onclick=()=>{want.yaw=Math.round(yaw/(2*Math.PI))*2*Math.PI;go()};
@@ -167,7 +168,7 @@ const SKY=[[0,'#e88a5a','#f7d08a'],[1500,'#3f7fd0','#b4dcf6'],[11000,'#3f7fd0','
 function sky(d){sun=d;const t=d.clock,h=Math.floor(t/1000+6)%24,m=Math.floor(t%1000*.06),i=SKY.findLastIndex(k=>t>=k[0]),n=t>=13000&&t<23000,p=n?(t-13000)/10000:((t+1000)%24000)/14000,e=$('sky').style;e.setProperty('--s1',SKY[i][1]);e.setProperty('--s2',SKY[i][2]);e.setProperty('--p',clamp(p,0,1));e.setProperty('--up',Math.max(0,Math.sin(Math.PI*p)));$('mclock').textContent=`Day ${d.day.toLocaleString('en-US')}, ${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`;$('mweather').textContent={clear:n?'Clear night':'Clear skies',rain:'Raining',thunder:'Thunderstorm'}[d.weather]||''}
 async function who(){
   let d;try{const r=await fetch('api/players');if(!r.ok)return;d=await r.json()}catch{return}if(!Array.isArray(d.players))return;
-  const S=new Set();for(const p of d.players){S.add(p.id);let o=F.get(p.id);if(o){const far=o.world!==p.world||Math.hypot(o.x-p.x,o.z-p.z)>300;if(far){o.ax=p.x;o.az=p.z;o.trail=[]}const e=o.trail[o.trail.length-1];if(!e||Math.hypot(e[0]-p.x,e[1]-p.z)>4)o.trail.push([p.x,p.z]);if(o.trail.length>60)o.trail.shift();delete o.riding;Object.assign(o,p)}else{const i=new Image();i.onload=go;i.src=face(p.id,24);F.set(p.id,{...p,ax:p.x,az:p.z,img:i,trail:[[p.x,p.z]]})}}
+  const S=new Set();for(const p of d.players){S.add(p.id);let o=F.get(p.id);if(o){const far=o.world!==p.world||Math.hypot(o.x-p.x,o.z-p.z)>300;if(far){o.ax=p.x;o.az=p.z}delete o.riding;Object.assign(o,p)}else{const i=new Image();i.onload=go;i.src=face(p.id,24);F.set(p.id,{...p,ax:p.x,az:p.z,img:i,trail:[[p.x,p.z]]})}}
   for(const k of F.keys())if(!S.has(k)){F.delete(k);if(follow===k){follow=null;say('They left the map.')}}const f=F.get(follow);if(f&&f.world!==w)pick(f.world);if(d.clock!==undefined)sky(d);SH=d.shinies||[];lists();go();
 }
 let sig='';async function load(){
