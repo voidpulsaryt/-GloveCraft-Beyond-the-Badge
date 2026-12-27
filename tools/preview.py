@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preview the site at http://localhost:8000 with clean links, like GitHub Pages."""
+"""Preview the site at http://localhost:8000 with clean links, like Vercel."""
 import http.server,os,sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 class H(http.server.SimpleHTTPRequestHandler):

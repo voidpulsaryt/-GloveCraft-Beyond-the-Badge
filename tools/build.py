@@ -5,7 +5,7 @@ import html,json,os,re
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IP='157.85.86.46:23094'
 DISCORD='https://discord.gg/jb76gMHmyr'
-SITE='https://voidpulsaryt.github.io/-GloveCraft-Beyond-the-Badge/'
+SITE='https://cobblemon-btb.vercel.app/'
 VERSION='20.0.0'
 load=lambda n:json.load(open(f'{ROOT}/data/{n}.json',encoding='utf-8'))
 DEX,QUESTS,MODS=load('pokedex'),load('quests'),load('mods')
@@ -35,7 +35,7 @@ def page(name,title,desc,body,extra=''):
 <script src="assets/status.js"></script>
 {extra}</body></html>
 '''
-    # Clean links: GitHub Pages serves pokedex.html at /pokedex
+    # Clean links: Vercel (see vercel.json) serves pokedex.html at /pokedex
     out=re.sub(r'href="index\.html','href="./',out); out=re.sub(r'href="([a-z]+)\.html',r'href="\1',out)
     open(f'{ROOT}/{name}.html','w',encoding='utf-8').write(out)
 

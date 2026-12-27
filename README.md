@@ -2,7 +2,7 @@
 
 Website and wiki for the GloveCraft Cobblemon server: a searchable Pokédex with real spawn odds, lists, structures, quests, bosses, commands, rules and mods.
 
-**Site:** https://voidpulsaryt.github.io/-GloveCraft-Beyond-the-Badge/
+**Site:** https://cobblemon-btb.vercel.app/
 
 ## Change something
 
@@ -11,7 +11,7 @@ Website and wiki for the GloveCraft Cobblemon server: a searchable Pokédex with
 - **Pokédex behavior:** `assets/pokedex.js`
 - **Data:** `data/pokedex.json`, `data/quests.json` and `data/mods.json`
 
-To preview it, run `python3 tools/preview.py` and open http://localhost:8000. It serves clean links such as `/pokedex` the way GitHub Pages does.
+To preview it, run `python3 tools/preview.py` and open http://localhost:8000. It serves clean links such as `/pokedex` the way Vercel does.
 
 ## Credits
 
