@@ -15,8 +15,14 @@ module.exports = async (req, res) => {
     if (req.method !== 'POST') return say(405, { error: 'method' });
     const code = String((req.body && req.body.code) || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (code.length !== 8) return say(403, { error: 'code' });
     path += '?code=' + code;
-  } else if (route === 'me' || route === 'logout' || route === 'pc') {
+  } else if (['me', 'logout', 'pc', 'chat', 'say'].includes(route)) {
     const m = /^Bearer ([0-9a-f]{64})$/.exec(req.headers.authorization || ''); if (!m) return say(401, { error: 'signin' }); headers.Authorization = 'Bearer ' + m[1];
+    if (route === 'chat') path += '?since=' + (/^\d{1,16}$/.test(q.since || '') ? q.since : 0);
+    if (route === 'say') {
+      if (req.method !== 'POST') return say(405, { error: 'method' });
+      const text = String((req.body && req.body.text) || '').trim().slice(0, 200); if (!text) return say(400, { error: 'empty' });
+      headers['X-Badge-Say'] = Buffer.from(text, 'utf8').toString('base64url');
+    }
   } else return say(404, { error: 'route' });
   try {
     const r = await fetch(BASE + path, { headers, signal: AbortSignal.timeout(7000), redirect: 'error' }), type = r.headers.get('content-type') || '';

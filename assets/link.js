@@ -11,6 +11,7 @@ Object.assign(BTB,{
   async signOut(){const k=key;key='';put('btb-key',null);put('btb-name',null);badge('');if(k)await fetch('api/logout',{headers:{Authorization:'Bearer '+k}}).catch(()=>{})},
   async me(){if(!key)return null;const r=await fetch('api/me',{headers:{Authorization:'Bearer '+key}}),d=await r.json().catch(()=>({}));if(r.status===401){key='';put('btb-key',null);put('btb-name',null);badge('');return null}if(!r.ok)throw Error(d.error||'offline');await sync(d.profile).catch(()=>{});return d},
   async pc(){const r=await fetch('api/pc',{headers:{Authorization:'Bearer '+key}});if(!r.ok)throw 0;return r.json()},
+  chat:(path,body)=>fetch('api/'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+key,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined}),
   live:()=>fetch('api/live').then(r=>{if(!r.ok)throw 0;return r.json()}),
   ago(t){const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} days ago`},
   coins(v){const C=['copper','iron','gold','emerald','diamond','netherite'],o=[];for(let i=5;i>=0;i--){const n=Math.floor(v/10**i);if(n){o.push(`${n.toLocaleString('en-US')} ${C[i]}`);v-=n*10**i}}return o.slice(0,3).join(', ')||'none'}
