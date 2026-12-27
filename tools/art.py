@@ -7,6 +7,9 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); IMG=ROOT+'/img
 hx=lambda c:tuple(int(c[i:i+2],16) for i in(1,3,5))+(255,)
 PAL={k:hx(v) for k,v in {'g':'#ffc24b','G':'#a8681a','y':'#ffe9b0','t':'#35d3bd','T':'#157a6e','w':'#f6f1ff','s':'#a99bcb','d':'#4b3a78','k':'#1c0f3d','v':'#8f63ee','V':'#5a2eb3','r':'#e8574a','R':'#96302c','b':'#5aa2f0','B':'#2a5cae','n':'#9a6236','N':'#5f3a1e','l':'#66c552','L':'#2f7d33'}.items()}
 ICON={
+'map':'....rrrr.......rrrrrr......rrwwrr......rrwwrr...yy.rrrrrr.yyyly.rrrr.ybyyll..rr..ybyyly..rr.ybbyyyyyynyybbyyyynyyyyybyyyynnnyyybbyyyyy.yyy.yyy.y',
+'me':'...NNNNNN.....NNNNNNNN....NNyyyyNN....NykyykyN....yyyyyyyy....yyyrryyy.....yyyyyy.....vvvyyvvv...vvvvvvvvvv..vvvvttvvvv..yvvvvvvvvy..yVVVVVVVVy.',
+'live':'.gggggggggg.gg.gyyggg.ggg..gyyggg..gg..gyyggg..ggg.gyyggg.gg.gggyygggGG....gyyggG.......gggG.........gG..........gG........NNNNNN.....NNNNNNNN..',
 'start':'...gggggg.....gGGGGGGg...gGnnNnnnGg..gGnnNnnnGg..gGnnNnnnGg..gGnnNnnnGg..gGnnNnynGg..gGnnNnnnGg..gGnnNnnnGg..gGnnNnnnGg..gGnnNnnnGg.ssssssssssss',
 'pokedex':'....gggg......ggwwwwgg...gwwbbbbwwg..gwbbbbbbwg.gwbbwbbbbbwggwbwbbbbbbwg.gwbbbbbbwg..gwwbbbbwwg...ggwwwwggn.....gggg.nnn..........nN...........N',
 'hunt':'...gggggg....ggwwwwwwgg.ggwwwwrrwwggggwwwwrrwwgggwwwwrrrwwwgwwwwkkrrwwwgwwwbbkkwwwwggwwbbbwwwwwggggwbbwwwwgggggwwwwwwwwgg.ggwwwwwwgg....gggggg...',
@@ -171,7 +174,7 @@ def town():
     q(2,5,23,9,'#e8574a'); q(4,9,20,9,'#96302c'); q(0,2,3,7,'#ffc24b'); q(23,6,25,8,'#4b3a78'); q(26,3,26,11,'#a99bcb'); q(13,3,16,5,'#bfe6ff'); q(6,1,19,1,'#ffc24b'); q(8,2,8,5,'#a99bcb'); q(18,2,18,5,'#a99bcb'); q(7,10,18,10,'#ffc24b'); q(9,11,11,12,'#0f0820'); q(17,11,19,12,'#0f0820'); B.save(IMG+'plane.png')
 # ---------------------------------------------------------------- one Gate per page
 GLASS={'violet':['#6d3fd6','#7d4fe0','#5a2eb3','#8f63ee','#6034c4'],'sky':['#2f6fd0','#3f86e4','#2a5cae','#5aa2f0','#3576d6'],'gem':['#157a6e','#1f9a8b','#126459','#2cb8a6','#1a8779'],'ember':['#a23a34','#bf4a3f','#83302c','#d8604f','#ab4038'],'leaf':['#2f7d33','#3c9440','#27672b','#54ad4f','#35863a'],'amber':['#a8681a','#c07c22','#8c5413','#d69434','#b3711e']}
-LOOK=dict(start='violet',pokedex='ember',hunt='leaf',areas='leaf',lists='amber',story='violet',quests='amber',places='violet',heroes='ember',money='gem',towns='sky',travel='sky',help='gem',commands='gem',rules='sky',journal='gem',recipes='leaf',mods='sky',changelog='violet',**{'404':'violet'})
+LOOK=dict(start='violet',pokedex='ember',hunt='leaf',areas='leaf',lists='amber',story='violet',quests='amber',places='violet',heroes='ember',money='gem',towns='sky',travel='sky',help='gem',commands='gem',rules='sky',journal='gem',recipes='leaf',mods='sky',changelog='violet',map='leaf',me='violet',live='amber',**{'404':'violet'})
 def gates():
     os.makedirs(IMG+'gate',exist_ok=True)
     for page,look in LOOK.items():

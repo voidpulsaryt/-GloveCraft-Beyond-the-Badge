@@ -22,3 +22,8 @@ A fan project by GloveCraft. Not affiliated with or endorsed by Mojang, Microsof
 - `assets/site.js` runs the search, menu and saved progress. `assets/hunt.js`, `assets/journal.js` and `assets/money.js` run the hunt planner, badge case and calculators.
 - `data/server.json` holds loot tables, crate odds and story text. `data/search.json`, `data/today.json` and `sitemap.xml` are made by the build.
 - `tools/art.py` draws the pixel art: page icons, type icons, the 42 area scenes, the Gates and the footer town. Run it only when you change the art.
+
+## Linked to the game
+- The Badge Link mod runs on the server only. `api/[route].js` passes the site's questions to it, so visitors never talk to the server directly.
+- **New server address?** Change it in `data/site.json`, run `python3 tools/build.py`, and push. If the mod has its own port, set `BADGELINK_URL` in Vercel, such as `http://1.2.3.4:8100`.
+- `data/quest-ids.json` matches the quest book's ids to the names and tick boxes here. Remake it when quests change.
