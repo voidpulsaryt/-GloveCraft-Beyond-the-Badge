@@ -29,6 +29,8 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)
   for(const[watch,c,t]of T){(t||watch).classList.add(c);M.set(watch,[t||watch,c]);io.observe(watch)}
   document.documentElement.classList.add('js');
 }
+// phones: long tables start short
+if(matchMedia('(max-width:600px)').matches)for(const t of $$('main table')){const R=[...t.tBodies[0].rows];if(R.length<15)continue;R.slice(10).forEach(r=>r.hidden=true);const b=document.createElement('button');b.className='quiet more';b.textContent=`Show all ${R.length}`;b.onclick=()=>{R.forEach(r=>r.hidden=false);b.remove()};t.parentElement.after(b)}
 // menu
 const m=$('#menu'),mb=$('#menub'),shut=()=>{m.hidden=true;mb.setAttribute('aria-expanded','false')};
 mb.onclick=()=>{m.hidden=!m.hidden;mb.setAttribute('aria-expanded',String(!m.hidden))};

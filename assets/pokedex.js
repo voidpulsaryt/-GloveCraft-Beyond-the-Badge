@@ -48,6 +48,7 @@ fetch('data/pokedex.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   list();route();
 }).catch(()=>{$('count').textContent='The Pokédex didn’t load. Refresh the page to try again.'});
 for(const i of['q','type','gen','group','place','rarity','sort'])$(i).addEventListener('input',()=>{shown=60;if(i==='place'&&$('place').value&&$('sort').value==='n')$('sort').value='easy';list()});
+const fb=$('fb'),fbox=fb.parentElement;fb.onclick=()=>{const o=fbox.classList.toggle('open');fb.setAttribute('aria-expanded',o);fb.textContent=o?'Hide filters':'Filters and sorting'};
 $('clear').onclick=()=>{for(const i of['q','type','gen','group','place','rarity'])$(i).value='';$('sort').value='n';shown=60;list()};
 $('more').onclick=()=>{shown+=120;list()};
 $('dex').onclick=e=>{const b=e.target.closest('.mon');if(b)location.hash=b.dataset.id};

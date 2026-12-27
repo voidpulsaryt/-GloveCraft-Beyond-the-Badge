@@ -8,9 +8,12 @@ const face=(id,n)=>'https://mc-heads.net/avatar/'+encodeURIComponent(id)+'/'+n;
 function tile(k,far,v){ // keeps showing the old picture until the new one has loaded
   const id=w+far+k,o=T.get(id)||{};if(o.v!==v&&o.want!==v){o.want=v;const i=new Image();i.onload=()=>{o.v=v;o.i=i;go()};i.onerror=()=>{o.want=null};i.src=`api/tile?w=${w}&t=${k}&far=${far?1:0}&v=${v}`;T.set(id,o);if(T.size>300)T.delete(T.keys().next().value)}return o.i;
 }
-function label(t,X,Y,col){x.font='400 21px "Jersey 10",sans-serif';const q=Math.round(x.measureText(t).width);X=Math.round(X);Y=Math.round(Y);x.fillStyle='#0f0820e6';x.fillRect(X-(q>>1)-8,Y-13,q+16,26);x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';x.fillText(t,X,Y+1)}
+let LB=[];const label=(t,X,Y,col,p=1)=>LB.push([t,X,Y,col,p]);
+// Draws the names last. Important ones go first, and a name that would cover another one moves or waits until you zoom in.
+function names2(){const put=[];LB.sort((a,b)=>b[4]-a[4]);x.font='400 21px "Jersey 10",sans-serif';for(const[t,X,Y,col]of LB){const h=x.measureText(t).width/2+9;for(const d of[0,-27,27]){const r=[X-h,Y+d-13,X+h,Y+d+13];if(put.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]))continue;put.push(r);paint(t,X,Y+d,col);break}}LB=[]}
+function paint(t,X,Y,col){x.font='400 21px "Jersey 10",sans-serif';const q=Math.round(x.measureText(t).width);X=Math.round(X);Y=Math.round(Y);x.fillStyle='#0f0820e6';x.fillRect(X-(q>>1)-8,Y-13,q+16,26);x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';x.fillText(t,X,Y+1)}
 let SH=[];const GLYPH={shiny:['..ww..','..yy..','wyyyyw','wyyyyw','..yy..','..ww..'],spawn:['.gggg.','gvvvvg','gvVVvg','gvVVvg','gvVVvg','gvVVvg'],warp:['..tt..','.twwt.','twwwwt','twwwwt','.twwt.','..tt..'],home:['..rr..','.rrrr.','rrrrrr','.wwww.','.wnnw.','.wnnw.']},COL={y:'#ffe9b0',g:'#ffc24b',v:'#8f63ee',V:'#5a2eb3',t:'#35d3bd',w:'#f6f1ff',r:'#e8574a',n:'#5f3a1e'};
-function mark(kind,X,Y,t,col){X=Math.round(X);Y=Math.round(Y);if(X<-120||Y<-60||X>W+120||Y>H+60)return;x.fillStyle='#0f0820';x.fillRect(X-15,Y-15,30,30);x.fillStyle='#a8681a';x.fillRect(X-15,Y+15,30,3);GLYPH[kind].forEach((r,b)=>[...r].forEach((k,a)=>{if(COL[k]){x.fillStyle=COL[k];x.fillRect(X-12+a*4,Y-12+b*4,4,4)}}));label(t,X,Y-29,col)}
+function mark(kind,X,Y,t,col,p){X=Math.round(X);Y=Math.round(Y);if(X<-120||Y<-60||X>W+120||Y>H+60)return;x.fillStyle='#0f0820';x.fillRect(X-15,Y-15,30,30);x.fillStyle='#a8681a';x.fillRect(X-15,Y+15,30,3);GLYPH[kind].forEach((r,b)=>[...r].forEach((k,a)=>{if(COL[k]){x.fillStyle=COL[k];x.fillRect(X-12+a*4,Y-12+b*4,4,4)}}));label(t,X,Y-29,col,p)}
 function draw(){
   busy=false;if(glide){const k=.18;cx+=(glide[0]-cx)*k;cz+=(glide[1]-cz)*k;if(Math.hypot(glide[0]-cx,glide[1]-cz)*s<.6){[cx,cz]=glide;glide=null}else go()}
   x.fillStyle='#150d2a';x.fillRect(0,0,W,H);x.strokeStyle='#ffffff0c';const g=64*Math.max(1,2**Math.ceil(Math.log2(.8/s)));x.beginPath();for(let a=Math.floor((cx-W/2/s)/g)*g;sx(a)<W;a+=g){x.moveTo(sx(a),0);x.lineTo(sx(a),H)}for(let a=Math.floor((cz-H/2/s)/g)*g;sz(a)<H;a+=g){x.moveTo(0,sz(a));x.lineTo(W,sz(a))}x.stroke();
@@ -22,15 +25,16 @@ function draw(){
     x.fillStyle=col+'3d';for(let i=0;i<C.length;i+=2){mx+=C[i];mz+=C[i+1];const X=Math.floor(sx(C[i]*16)),Y=Math.floor(sz(C[i+1]*16));x.fillRect(X,Y,Math.floor(sx(C[i]*16+16))-X,Math.floor(sz(C[i+1]*16+16))-Y)}
     x.beginPath();for(let i=0;i<C.length;i+=2){const a=C[i],b=C[i+1],X=sx(a*16),Y=sz(b*16);if(!S.has(a+','+(b-1))){x.moveTo(X,Y);x.lineTo(X+u,Y)}if(!S.has(a+','+(b+1))){x.moveTo(X,Y+u);x.lineTo(X+u,Y+u)}if(!S.has((a-1)+','+b)){x.moveTo(X,Y);x.lineTo(X,Y+u)}if(!S.has((a+1)+','+b)){x.moveTo(X+u,Y);x.lineTo(X+u,Y+u)}}
     x.lineCap='square';x.strokeStyle='#0f0820';x.lineWidth=7;x.stroke();x.strokeStyle=col;x.lineWidth=3;x.stroke();x.lineWidth=1;const k=C.length/2;names.push([t.name,sx((mx/k+.5)*16),sz((mz/k+.5)*16)])}
-  if($('mwp').checked){if(w==='overworld')mark('spawn',sx(M.spawn[0]),sz(M.spawn[1]),'Spawn','#ffc24b');for(const p of M.warps)if(plain(p.world)===w)mark('warp',sx(p.x),sz(p.z),p.name,'#8df0df')}
+  if($('mwp').checked){if(w==='overworld')mark('spawn',sx(M.spawn[0]),sz(M.spawn[1]),'Spawn','#ffc24b',2);for(const p of M.warps)if(plain(p.world)===w)mark('warp',sx(p.x),sz(p.z),p.name,'#8df0df')}
   if($('mh').checked)for(const h of me?.profile?.homes||[])if(plain(h.world)===w)mark('home',sx(h.x),sz(h.z),h.name,'#ffc3dd');
-  if($('msh').checked)for(const h of SH){if(h.world!==w||h.x===undefined)continue;const X=sx(h.x),Y=sz(h.z),r=Math.max(20,90*s);if(X<-r||Y<-r||X>W+r||Y>H+r)continue;x.fillStyle='#ffc24b2e';x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.strokeStyle='#0f0820';x.lineWidth=6;x.stroke();x.strokeStyle='#ffc24b';x.lineWidth=3;x.setLineDash([12,8]);x.stroke();x.setLineDash([]);x.lineWidth=1;mark('shiny',X,Y,'Shiny '+h.name,'#ffc24b')}
-  names.forEach(n=>label(n[0],n[1],n[2],'#fff'));
+  if($('msh').checked)for(const h of SH){if(h.world!==w||h.x===undefined)continue;const X=sx(h.x),Y=sz(h.z),r=Math.max(20,90*s);if(X<-r||Y<-r||X>W+r||Y>H+r)continue;x.fillStyle='#ffc24b2e';x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.strokeStyle='#0f0820';x.lineWidth=6;x.stroke();x.strokeStyle='#ffc24b';x.lineWidth=3;x.setLineDash([12,8]);x.stroke();x.setLineDash([]);x.lineWidth=1;mark('shiny',X,Y,'Shiny '+h.name,'#ffc24b',5)}
+  names.forEach(n=>label(n[0],n[1],n[2],'#fff',3));
   let moving=false;const mine=me?.profile?.uuid;
   if($('mp').checked){const all=[...F.values()];if(me?.spot&&me.online&&!F.has(mine))all.push(self());for(const f of all){if(f.world!==w)continue;const dx=f.x-f.ax,dz=f.z-f.az;if(!still&&Math.abs(dx)+Math.abs(dz)>.3){f.ax+=dx*.05;f.az+=dz*.05;moving=true}else{f.ax=f.x;f.az=f.z}
     const X=Math.round(sx(f.ax)),Y=Math.round(sz(f.az)),you=f.id===mine;if(X<-60||Y<-60||X>W+60||Y>H+60)continue;
     x.fillStyle='#0f0820';x.fillRect(X-19,Y-19,38,38);x.fillStyle=follow===f.id?'#fff':you?'#4fe0c9':'#ffc24b';x.fillRect(X-16,Y-16,32,32);x.fillStyle='#3a2873';x.fillRect(X-12,Y-12,24,24);if(f.img?.complete&&f.img.naturalWidth){const q=x.imageSmoothingEnabled;x.imageSmoothingEnabled=false;x.drawImage(f.img,X-12,Y-12,24,24);x.imageSmoothingEnabled=q}
-    label(you?'You':f.name,X,Y+34,you?'#7deedb':'#fff');if(f.max){x.fillStyle='#0f0820';x.fillRect(X-20,Y+47,40,8);x.fillStyle='#e8574a';x.fillRect(X-18,Y+49,Math.round(36*Math.min(1,f.hp/f.max)),4)}}}
+    label(you?'You':f.name,X,Y+38,you?'#7deedb':'#fff',you?9:follow===f.id?8:4);if(f.max){x.fillStyle='#0f0820';x.fillRect(X-19,Y+17,38,7);x.fillStyle='#e8574a';x.fillRect(X-17,Y+19,Math.round(34*Math.min(1,f.hp/f.max)),3)}}}
+  names2();
   const f=follow&&F.get(follow);if(f&&f.world===w&&!D.size){cx+=(f.ax-cx)*.15;cz+=(f.az-cz)*.15;if(Math.hypot(f.ax-cx,f.az-cz)*s>.5)moving=true}
   if(moving)go();
 }
@@ -62,7 +66,7 @@ function sky(d){const t=d.clock,h=Math.floor(t/1000+6)%24,m=Math.floor(t%1000*.0
 async function who(){
   let d;try{const r=await fetch('api/players');if(!r.ok)return;d=await r.json()}catch{return}if(!Array.isArray(d.players))return;
   const S=new Set();for(const p of d.players){S.add(p.id);const o=F.get(p.id);if(o){if(o.world!==p.world||Math.hypot(o.x-p.x,o.z-p.z)>300){o.ax=p.x;o.az=p.z}Object.assign(o,p)}else{const i=new Image();i.onload=go;i.src=face(p.id,24);F.set(p.id,{...p,ax:p.x,az:p.z,img:i})}}
-  for(const k of F.keys())if(!S.has(k)){F.delete(k);if(follow===k){follow=null;say('They left the map.')}}const f=F.get(follow);if(f&&f.world!==w)pick(f.world);if(d.clock!==undefined)sky(d);SH=d.shinies||[];const q=SH.map(h=>`<button class="shy" data-k="${esc(h.key)}"><span>${esc(h.name)}</span><small>Level ${h.level}, ${esc(h.area)}</small></button>`).join('')||'<p>None right now.</p>';if($('msl').innerHTML!==q)$('msl').innerHTML=q;crew();go();
+  for(const k of F.keys())if(!S.has(k)){F.delete(k);if(follow===k){follow=null;say('They left the map.')}}const f=F.get(follow);if(f&&f.world!==w)pick(f.world);if(d.clock!==undefined)sky(d);SH=d.shinies||[];$('msum').textContent=`${d.players.length} playing, ${SH.length} wild ${SH.length===1?'shiny':'shinies'}`;const q=SH.map(h=>`<button class="shy" data-k="${esc(h.key)}"><span>${esc(h.name)}</span><small>Level ${h.level}, ${esc(h.area)}</small></button>`).join('')||'<p>None right now.</p>';if($('msl').innerHTML!==q)$('msl').innerHTML=q;crew();go();
 }
 async function load(){
   try{const r=await fetch('api/map');if(!r.ok)throw r.status;M=await r.json();if(!Object.values(M.worlds).some(k=>Object.keys(k.tiles).length))say('No land is drawn yet. It fills in as players explore.')}
