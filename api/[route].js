@@ -1,6 +1,6 @@
 // Passes the website's questions to the Badge Link mod. Change the address in data/site.json, or set BADGELINK_URL in Vercel if the mod has its own port.
 const site = require('../data/site.json');
-const BASE = (process.env.BADGELINK_URL || 'http://' + site.server).replace(/\/$/, '') + '/btb/';
+const BASE = (process.env.BADGELINK_URL || 'http://' + site.server + (/:\d+$/.test(site.server) ? '' : ':25565')).replace(/\/$/, '') + '/btb/';
 module.exports = async (req, res) => {
   const route = String(req.query.route || ''), q = req.query, say = (n, o) => { res.setHeader('Cache-Control', 'no-store'); res.status(n).json(o); };
   let path = route, cache = 'no-store'; const headers = {};
