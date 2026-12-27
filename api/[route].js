@@ -3,7 +3,8 @@ const site = require('../data/site.json');
 const BASE = (process.env.BADGELINK_URL || 'http://' + site.server + (/:\d+$/.test(site.server) ? '' : ':25565')).replace(/\/$/, '') + '/btb/';
 module.exports = async (req, res) => {
   const route = String(req.query.route || ''), q = req.query, say = (n, o) => { res.setHeader('Cache-Control', 'no-store'); res.status(n).json(o); };
-  let path = route, cache = 'no-store'; const headers = {};
+  let path = route, cache = 'no-store'; const headers = { 'X-Badge-Visitor': String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim().slice(0, 64) || 'unknown' };
+  if (process.env.BADGELINK_KEY) headers['X-Badge-Key'] = process.env.BADGELINK_KEY.trim();
   if (route === 'live') cache = 'public, max-age=0, s-maxage=10, stale-while-revalidate=30';
   else if (route === 'map') cache = 'public, max-age=0, s-maxage=20, stale-while-revalidate=60';
   else if (route === 'players') cache = 'public, max-age=0, s-maxage=2, stale-while-revalidate=4';
@@ -14,7 +15,7 @@ module.exports = async (req, res) => {
     if (req.method !== 'POST') return say(405, { error: 'method' });
     const code = String((req.body && req.body.code) || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (code.length !== 8) return say(403, { error: 'code' });
     path += '?code=' + code;
-  } else if (route === 'me' || route === 'logout') {
+  } else if (route === 'me' || route === 'logout' || route === 'pc') {
     const m = /^Bearer ([0-9a-f]{64})$/.exec(req.headers.authorization || ''); if (!m) return say(401, { error: 'signin' }); headers.Authorization = 'Bearer ' + m[1];
   } else return say(404, { error: 'route' });
   try {
