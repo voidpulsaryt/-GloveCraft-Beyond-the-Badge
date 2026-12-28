@@ -26,7 +26,7 @@ A fan project by GloveCraft. Not affiliated with or endorsed by Mojang, Microsof
 ## Linked to the game
 - The Badge Link mod runs on the server only. `api/[route].js` passes the site's questions to it, so visitors never talk to the server directly.
 - **New server address?** Change it in `data/site.json`, run `python3 tools/build.py`, and push. If the mod has its own port, set `BADGELINK_URL` in Vercel, such as `http://1.2.3.4:8100`.
-- `data/quest-ids.json` matches the quest book's ids to the names and tick boxes here. Remake it when quests change.
+- `data/quest-ids.json` matches the quest book's ids to the names and tick boxes here. Remake it when quests change: `python3 tools/quests.py path/to/ftbquests/quests`.
 - **Secret key:** type `/badgelink key` in game as an op, copy the value into Vercel as `BADGELINK_KEY`, and redeploy. After that, only this site can ask the mod for anything.
 
 ## Breeding, drops and moves

@@ -2984,5 +2984,283 @@
 "The Last Name on the List",
 "Thorne crosses out the final line and hands you the pen. *'Your watch now,'* he says. For the first time in years, he sleeps."
 ]
+},
+"classes": [
+[
+"Warrior",
+"Fight up close and hit hard.",
+[
+[
+"Heavy Hand",
+"+0.5 attack damage",
+1
+],
+[
+"Wide Swing",
+"+15% sweeping damage",
+2
+],
+[
+"Killing Blow",
+"+1 attack damage",
+3
+]
+],
+[
+[
+"Quick Hands",
+"+4% attack speed",
+1
+],
+[
+"Tough Skin",
+"+1 armor",
+2
+],
+[
+"Fury",
+"+6% attack speed",
+3
+]
+],
+[
+"Champion",
+"+1 attack damage and +2 health",
+5
+]
+],
+[
+"Scout",
+"Move fast and stay out of reach.",
+[
+[
+"Light Feet",
+"+3% movement speed",
+1
+],
+[
+"Soft Landing",
+"Fall 2 blocks further without damage",
+2
+],
+[
+"Windrunner",
+"+5% movement speed",
+3
+]
+],
+[
+[
+"Silent Step",
+"Sneak 20% faster",
+1
+],
+[
+"River Runner",
+"Move faster through water",
+2
+],
+[
+"Spring Heel",
+"Jump higher",
+3
+]
+],
+[
+"Pathfinder",
+"Walk up full blocks and hit from further away",
+5
+]
+],
+[
+"Guardian",
+"Take the hits so others don’t have to.",
+[
+[
+"Hearty",
+"+2 health",
+1
+],
+[
+"Hale",
+"+2 health",
+2
+],
+[
+"Unbroken",
+"+4 health",
+3
+]
+],
+[
+[
+"Braced",
+"+1 armor",
+1
+],
+[
+"Rooted",
+"+15% knockback resistance",
+2
+],
+[
+"Iron Wall",
+"+2 armor and +1 toughness",
+3
+]
+],
+[
+"Last Watcher",
+"+4 health and explosions push you less",
+5
+]
+],
+[
+"Prospector",
+"Mine, build and come home rich.",
+[
+[
+"Steady Swing",
+"Break blocks 6% faster",
+1
+],
+[
+"Deep Lungs",
+"Hold your breath longer",
+2
+],
+[
+"Stonebreaker",
+"Break blocks 10% faster",
+3
+]
+],
+[
+[
+"Long Arms",
+"Reach blocks half a block further",
+1
+],
+[
+"Fortune Teller",
+"+1 luck",
+2
+],
+[
+"Master Builder",
+"Reach blocks 1 block further",
+3
+]
+],
+[
+"Motherlode",
+"Break blocks 15% faster and +1 luck",
+5
+]
+]
+],
+"bounties": {
+"ranks": [
+[
+"Copper Rank",
+"30 zombies, 20 skeletons",
+"10 iron, 2 Exp. Candy M, 3 levels"
+],
+[
+"Iron Rank",
+"25 spiders, 20 creepers, 10 pillagers",
+"2 gold, 2 Exp. Candy L, 5 levels"
+],
+[
+"Gold Rank",
+"20 endermen, 20 blazes, 5 vindicators",
+"4 gold, 1 Exp. Candy XL, 8 levels"
+],
+[
+"Watcher's Rank",
+"30 wither skeletons, 5 piglin brutes, 3 evokers",
+"8 gold, 3 Rare Candies, 12 levels"
+]
+],
+"contracts": [
+[
+"Daily: Grave Duty",
+"Defeat 20 zombies",
+"The Bounty Board",
+"3 iron, 1 level"
+],
+[
+"Daily: Rattling Bones",
+"Defeat 15 skeletons",
+"The Bounty Board",
+"3 iron, 1 level"
+],
+[
+"Daily: Eight Legs",
+"Defeat 15 spiders",
+"Copper Rank",
+"5 iron, 2 Exp. Candy S, 1 level"
+],
+[
+"Daily: Quiet Footsteps",
+"Defeat 10 creepers",
+"Copper Rank",
+"5 iron, 2 Exp. Candy S, 1 level"
+],
+[
+"Daily: Road Bandits",
+"Defeat 10 pillagers",
+"Iron Rank",
+"8 iron, 1 Exp. Candy M, 2 levels"
+],
+[
+"Daily: Eyes Averted",
+"Defeat 8 endermen",
+"Iron Rank",
+"8 iron, 1 Exp. Candy M, 2 levels"
+],
+[
+"Daily: Cold Blades",
+"Defeat 10 wither skeletons",
+"Gold Rank",
+"1 gold, 2 Exp. Candy M, 2 levels"
+],
+[
+"Daily: What Lives Below",
+"Defeat 8 Rotbeasts",
+"Gold Rank",
+"1 gold, 2 Exp. Candy M, 2 levels"
+],
+[
+"Weekly: Winter Wakes",
+"Defeat a Frostmaw",
+"Iron Rank",
+"3 gold, 1 Exp. Candy L, 4 levels"
+],
+[
+"Weekly: The Relief Guard",
+"Defeat a Ferrous Wroughtnaut",
+"Iron Rank",
+"3 gold, 1 Exp. Candy L, 4 levels"
+],
+[
+"Weekly: Old Grief",
+"Defeat the Wither",
+"Gold Rank",
+"5 gold, 1 Exp. Candy XL, 6 levels"
+],
+[
+"Weekly: Second Heartbeat",
+"Defeat a Warden",
+"Gold Rank",
+"5 gold, 1 Exp. Candy XL, 6 levels"
+],
+[
+"Weekly: The Edge of the Map",
+"Defeat the Ender Dragon",
+"Watcher's Rank",
+"8 gold, 2 Rare Candies, 10 levels"
+]
+]
 }
 }

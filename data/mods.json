@@ -1,20 +1,5 @@
 [
 [
-"[Let's Do] Foundation",
-"satisfy",
-"https://www.curseforge.com/minecraft/mc-mods/lets-do-foundation"
-],
-[
-"[Let's Do] WilderNature",
-"satisfy",
-"https://www.curseforge.com/minecraft/mc-mods/lets-do-wildernature"
-],
-[
-"[NeoForge] Dochi`s RPG Maker",
-"great_dochi",
-"https://www.curseforge.com/minecraft/mc-mods/neofore-dochi-s-rpg-mkaer"
-],
-[
 "Accessories",
 "Blodhgarm",
 "https://www.curseforge.com/minecraft/mc-mods/accessories"
@@ -175,24 +160,9 @@
 "https://www.curseforge.com/minecraft/mc-mods/better-combat-by-daedelus"
 ],
 [
-"Better Crossbows",
-"Valenn_Ro",
-"https://www.curseforge.com/minecraft/mc-mods/better-crossbows"
-],
-[
 "Better GUI - Workbench, Villagers...",
 "Lupin",
 "https://www.curseforge.com/minecraft/texture-packs/better-vanilla-gui"
-],
-[
-"Better Pickaxe Trims",
-"Valenn_Ro",
-"https://www.curseforge.com/minecraft/mc-mods/better-pickaxe-trims"
-],
-[
-"Better Swords Trims",
-"Valenn_Ro",
-"https://www.curseforge.com/minecraft/mc-mods/better-swords-trims"
 ],
 [
 "BetterF3",
@@ -213,6 +183,21 @@
 "Bosses'Rise - Epic Souls like boss fights",
 "blockfactorystudio",
 "https://www.curseforge.com/minecraft/mc-mods/bossesrise"
+],
+[
+"Botany Pots",
+"DarkhaxDev",
+"https://www.curseforge.com/minecraft/mc-mods/botany-pots"
+],
+[
+"Botany Pots Tiers",
+"Ultramega",
+"https://www.curseforge.com/minecraft/mc-mods/botany-pots-tiers"
+],
+[
+"Botany Trees",
+"DarkhaxDev",
+"https://www.curseforge.com/minecraft/mc-mods/botany-trees"
 ],
 [
 "Brecher's Breeding - Cobblemon",
@@ -385,11 +370,6 @@
 "https://www.curseforge.com/minecraft/mc-mods/cobblemon-team-rocket"
 ],
 [
-"Cobblemon Tim Core",
-"TimInc",
-"https://www.curseforge.com/minecraft/mc-mods/cobblemon-tim-core"
-],
-[
 "Cobblemon Trainer Structures",
 "blorbilon",
 "https://www.curseforge.com/minecraft/mc-mods/cobblemon-trainer-structures"
@@ -495,16 +475,6 @@
 "https://www.curseforge.com/minecraft/mc-mods/cooking-for-blockheads"
 ],
 [
-"CorgiLib",
-"Corgi_Taco",
-"https://www.curseforge.com/minecraft/mc-mods/corgilib"
-],
-[
-"CoroUtil",
-"Corosus",
-"https://www.curseforge.com/minecraft/mc-mods/coroutil"
-],
-[
 "Corpse",
 "henkelmax",
 "https://www.curseforge.com/minecraft/mc-mods/corpse"
@@ -515,14 +485,14 @@
 "https://www.curseforge.com/minecraft/mc-mods/crab-claws"
 ],
 [
-"Crash Assistant",
-"KostromDan",
-"https://www.curseforge.com/minecraft/mc-mods/crash-assistant"
-],
-[
 "CreativeCore",
 "CreativeMD",
 "https://www.curseforge.com/minecraft/mc-mods/creativecore"
+],
+[
+"Creeper Overhaul",
+"joosh_7889",
+"https://www.curseforge.com/minecraft/mc-mods/creeper-overhaul"
 ],
 [
 "Cristel Lib",
@@ -680,6 +650,11 @@
 "https://www.curseforge.com/minecraft/mc-mods/equipment-compare"
 ],
 [
+"Erode",
+"Mr_Hume",
+"https://www.curseforge.com/minecraft/mc-mods/erode"
+],
+[
 "Exclusive Weapons, Armor and Tools",
 "Lupin",
 "https://www.curseforge.com/minecraft/mc-mods/exclusive-weapons-armor-and-tools"
@@ -760,11 +735,6 @@
 "https://www.curseforge.com/minecraft/mc-mods/fix-gpu-memory-leak"
 ],
 [
-"ForgeEndertech",
-"EnderLanky",
-"https://www.curseforge.com/minecraft/mc-mods/forgeendertech"
-],
-[
 "Forgified Fabric API",
 "Su5eD",
 "https://www.curseforge.com/minecraft/mc-mods/forgified-fabric-api"
@@ -773,11 +743,6 @@
 "FramedBlocks",
 "XFactHD",
 "https://www.curseforge.com/minecraft/mc-mods/framedblocks"
-],
-[
-"Framework",
-"MrCrayfish",
-"https://www.curseforge.com/minecraft/mc-mods/framework"
 ],
 [
 "FTB Library (NeoForge)",
@@ -803,6 +768,11 @@
 "FTB XMod Compat",
 "FTB",
 "https://www.curseforge.com/minecraft/mc-mods/ftb-xmod-compat"
+],
+[
+"Functional Storage",
+"Buuz135",
+"https://www.curseforge.com/minecraft/mc-mods/functional-storage"
 ],
 [
 "Fusion (Connected Textures)",
@@ -858,11 +828,6 @@
 "Healthy Water",
 "Lupin",
 "https://www.curseforge.com/minecraft/mc-mods/healthy-water"
-],
-[
-"HT's TreeChop",
-"hammertater",
-"https://www.curseforge.com/minecraft/mc-mods/treechop"
 ],
 [
 "Hunter'sReturn",
@@ -980,9 +945,9 @@
 "https://www.curseforge.com/minecraft/mc-mods/just-enough-professions-jep"
 ],
 [
-"Kiwi 🥝 (Neo/Forge)",
-"Snownee",
-"https://www.curseforge.com/minecraft/mc-mods/kiwi"
+"JustHammers",
+"ErrorMikey",
+"https://www.curseforge.com/minecraft/mc-mods/justhammers"
 ],
 [
 "KleeSlabs",
@@ -1020,6 +985,16 @@
 "https://www.curseforge.com/minecraft/mc-mods/lambdynamiclights"
 ],
 [
+"[Let's Do] Foundation",
+"satisfy",
+"https://www.curseforge.com/minecraft/mc-mods/lets-do-foundation"
+],
+[
+"[Let's Do] WilderNature",
+"satisfy",
+"https://www.curseforge.com/minecraft/mc-mods/lets-do-wildernature"
+],
+[
 "Lightman's Currency",
 "Lightman314",
 "https://www.curseforge.com/minecraft/mc-mods/lightmans-currency"
@@ -1040,11 +1015,6 @@
 "https://www.curseforge.com/minecraft/mc-mods/lithostitched"
 ],
 [
-"LivingThings",
-"Buecher_wurm",
-"https://www.curseforge.com/minecraft/mc-mods/living-things"
-],
-[
 "Loot Integrations",
 "someaddon",
 "https://www.curseforge.com/minecraft/mc-mods/loot-integrations"
@@ -1053,6 +1023,31 @@
 "Lootr (Forge & NeoForge)",
 "Noobanidus",
 "https://www.curseforge.com/minecraft/mc-mods/lootr"
+],
+[
+"Macaw's Bridges",
+"sketch_macaw",
+"https://www.curseforge.com/minecraft/mc-mods/macaws-bridges"
+],
+[
+"Macaw's Doors",
+"sketch_macaw",
+"https://www.curseforge.com/minecraft/mc-mods/macaws-doors"
+],
+[
+"Macaw's Fences and Walls",
+"sketch_macaw",
+"https://www.curseforge.com/minecraft/mc-mods/macaws-fences-and-walls"
+],
+[
+"Macaw's Trapdoors",
+"sketch_macaw",
+"https://www.curseforge.com/minecraft/mc-mods/macaws-trapdoors"
+],
+[
+"Macaw's Windows",
+"sketch_macaw",
+"https://www.curseforge.com/minecraft/mc-mods/macaws-windows"
 ],
 [
 "Man of Many Planes",
@@ -1140,6 +1135,11 @@
 "https://www.curseforge.com/minecraft/mc-mods/more-bows-and-arrows"
 ],
 [
+"More Functional Storage",
+"matyrobbrt",
+"https://www.curseforge.com/minecraft/mc-mods/more-functional-storage"
+],
+[
 "More Useful Copper - MAJOR UPDATE 3.0!",
 "Lupin",
 "https://www.curseforge.com/minecraft/mc-mods/more-useful-copper-2-0"
@@ -1165,19 +1165,24 @@
 "https://www.curseforge.com/minecraft/mc-mods/my-nethers-delight"
 ],
 [
-"Nameless Trinkets",
-"Cozary",
-"https://www.curseforge.com/minecraft/mc-mods/nameless-trinkets"
-],
-[
 "Nature's Compass",
 "Chaosyr",
 "https://www.curseforge.com/minecraft/mc-mods/natures-compass"
 ],
 [
+"[NeoForge] Dochi`s RPG Maker",
+"great_dochi",
+"https://www.curseforge.com/minecraft/mc-mods/neofore-dochi-s-rpg-mkaer"
+],
+[
 "Nether Chested",
 "Fuzs",
 "https://www.curseforge.com/minecraft/mc-mods/nether-chested"
+],
+[
+"Nether Trials & Chambers",
+"Aureljz",
+"https://www.curseforge.com/minecraft/mc-mods/hellish-trials"
 ],
 [
 "NetherPortalFix",
@@ -1220,14 +1225,14 @@
 "https://www.curseforge.com/minecraft/mc-mods/owo-lib"
 ],
 [
+"Papyrus Config Library",
+"SuperMartijn642",
+"https://www.curseforge.com/minecraft/mc-mods/papyrus-config-lib"
+],
+[
 "Particle Core",
 "fzzyhmstrs",
 "https://www.curseforge.com/minecraft/mc-mods/particle-core"
-],
-[
-"Particle Effects",
-"LopyTwich",
-"https://www.curseforge.com/minecraft/mc-mods/particle-effects"
 ],
 [
 "Particular ✨ Reforged",
@@ -1265,11 +1270,6 @@
 "https://www.curseforge.com/minecraft/mc-mods/placebo"
 ],
 [
-"Platform",
-"BlackGear",
-"https://www.curseforge.com/minecraft/mc-mods/platform"
-],
-[
 "playerAnimator",
 "KosmX",
 "https://www.curseforge.com/minecraft/mc-mods/playeranimator"
@@ -1295,14 +1295,14 @@
 "https://www.curseforge.com/minecraft/mc-mods/prickle"
 ],
 [
-"Project Cobblebrain",
-"VICdev",
-"https://www.curseforge.com/minecraft/mc-mods/cobblebrain"
-],
-[
 "Prometheus",
 "CrystalSpider",
 "https://www.curseforge.com/minecraft/mc-mods/prometheus"
+],
+[
+"Pufferfish's Skills [Fabric & Forge & NeoForge]",
+"Pufferfish",
+"https://www.curseforge.com/minecraft/mc-mods/puffish-skills"
 ],
 [
 "Punchy! - First person animations",
@@ -1370,11 +1370,6 @@
 "https://www.curseforge.com/minecraft/mc-mods/recipe-essentials-forge-fabric"
 ],
 [
-"Redirected",
-"ol1v3",
-"https://www.curseforge.com/minecraft/mc-mods/redirected"
-],
-[
 "Reese's Sodium Options",
 "FlashyReese",
 "https://www.curseforge.com/minecraft/mc-mods/reeses-sodium-options"
@@ -1398,11 +1393,6 @@
 "RightClickHarvest",
 "jamalam360",
 "https://www.curseforge.com/minecraft/mc-mods/rightclickharvest"
-],
-[
-"RPG Potions – 8 New Potions",
-"TheWizard",
-"https://www.curseforge.com/minecraft/mc-mods/rpg-potions"
 ],
 [
 "Searchables",
@@ -1440,9 +1430,14 @@
 "https://www.curseforge.com/minecraft/mc-mods/shopfront"
 ],
 [
-"Simple Villager Follow",
-"Lupin",
-"https://www.curseforge.com/minecraft/mc-mods/simple-villager-follow"
+"Simply Swords [Fabric & Forge]",
+"sweenuss",
+"https://www.curseforge.com/minecraft/mc-mods/simply-swords"
+],
+[
+"Simply Tooltips",
+"sweenuss",
+"https://www.curseforge.com/minecraft/mc-mods/simply-tooltips"
 ],
 [
 "Skin Layers 3D",
@@ -1535,11 +1530,6 @@
 "https://www.curseforge.com/minecraft/mc-mods/structure-layout-optimizer"
 ],
 [
-"SuperMartijn642's Config Lib",
-"SuperMartijn642",
-"https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib"
-],
-[
 "SuperMartijn642's Core Lib",
 "SuperMartijn642",
 "https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib"
@@ -1563,6 +1553,11 @@
 "The Undergarden",
 "Quek04",
 "https://www.curseforge.com/minecraft/mc-mods/the-undergarden"
+],
+[
+"Titanium",
+"Buuz135",
+"https://www.curseforge.com/minecraft/mc-mods/titanium"
 ],
 [
 "Toast Control",
@@ -1610,6 +1605,11 @@
 "https://www.curseforge.com/minecraft/mc-mods/vanillin"
 ],
 [
+"Vein Mining (Fabric/Forge/Quilt)",
+"TheIllusiveC4",
+"https://www.curseforge.com/minecraft/mc-mods/vein-mining"
+],
+[
 "Villages&Pillages",
 "Faboslav",
 "https://www.curseforge.com/minecraft/mc-mods/villages-and-pillages"
@@ -1633,11 +1633,6 @@
 "Wider Ender Chests | 8 New Ender Chests!",
 "Lupin",
 "https://www.curseforge.com/minecraft/mc-mods/wider-ender-chests"
-],
-[
-"WorldEdit",
-"sk89q",
-"https://www.curseforge.com/minecraft/mc-mods/worldedit"
 ],
 [
 "X-SHIELD (anti-cheat)",
