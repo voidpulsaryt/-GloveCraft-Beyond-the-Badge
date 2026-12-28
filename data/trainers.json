@@ -1,0 +1,503 @@
+{
+"start": 30,
+"series": {
+"bdsp": [
+[
+"Gym Leader Roark",
+"Caves, plateaus, mountains and hills",
+14,
+30
+],
+[
+"Commander Mars",
+"Underground, badlands, wastelands and savanna",
+16,
+30
+],
+[
+"Commander Jupiter",
+"Underground, badlands, wastelands and savanna",
+20,
+30
+],
+[
+"Gym Leader Gardenia",
+"Thick forest and lush areas",
+22,
+30
+],
+[
+"Rival Cedric",
+"Plains, open country, rare biomes and End Cities",
+21,
+30
+],
+[
+"Gym Leader Maylene",
+"Mountain peaks, hills and mountains",
+30,
+30
+],
+[
+"Gym Leader Wake",
+"Wetlands, water, rivers and beaches",
+30,
+30
+],
+[
+"Rival Cedric",
+"Plains, open country, rare biomes and End Cities",
+31,
+31
+],
+[
+"Gym Leader Fantina",
+"Spooky woods and open country",
+36,
+36
+],
+[
+"Rival Cedric",
+"Plains, open country, rare biomes and End Cities",
+37,
+37
+],
+[
+"Gym Leader Byron",
+"Caves, plateaus, mountains and hills",
+39,
+39
+],
+[
+"Commander Saturn",
+"The Nether, badlands, wastelands and savanna",
+37,
+39
+],
+[
+"Commander Mars",
+"The Nether, badlands, wastelands and savanna",
+39,
+39
+],
+[
+"Gym Leader Candice",
+"Cold places",
+42,
+42
+],
+[
+"Team Galactic Boss Cyrus",
+"Badlands, wastelands, savanna, the Nether and the End",
+43,
+43
+],
+[
+"Commander Saturn",
+"Badlands, wastelands, savanna, the Nether and the End",
+40,
+43
+],
+[
+"Commanders Mars & Jupiter",
+"Badlands, wastelands, savanna, the Nether and the End",
+41,
+43
+],
+[
+"Team Galactic Boss Cyrus",
+"Badlands, wastelands, savanna, the Nether and the End",
+48,
+48
+],
+[
+"Gym Leader Volkner",
+"Plains and open country",
+49,
+49
+],
+[
+"Rival Cedric",
+"Plains, open country, rare biomes and End Cities",
+55,
+55
+],
+[
+"Elite Four Aaron",
+"Forests and swamps",
+57,
+57
+],
+[
+"Elite Four Bertha",
+"Caves, plateaus, mountains and hills",
+59,
+59
+],
+[
+"Elite Four Flint",
+"Hot places",
+61,
+61
+],
+[
+"Elite Four Lucian",
+"Spooky woods, open country and End Cities",
+63,
+63
+],
+[
+"Champion Cynthia",
+"End Cities and rare biomes",
+66,
+66
+]
+],
+"radicalred": [
+[
+"Leader Brock",
+"Pewter Gym",
+14,
+30
+],
+[
+"Rocket Admin Archer",
+"Underground, badlands, wastelands and savanna",
+21,
+30
+],
+[
+"Rival Terry",
+"Plains, open country, rare biomes and End Cities",
+21,
+30
+],
+[
+"Leader Misty",
+"Cerulean Gym",
+27,
+30
+],
+[
+"Trainer Brendan",
+"Plains, open country, rare biomes and underground",
+29,
+30
+],
+[
+"Leader Lt. Surge",
+"Vermilion Gym",
+34,
+34
+],
+[
+"Leader Erika",
+"Celadon Gym",
+44,
+44
+],
+[
+"Boss Giovanni",
+"Badlands, wastelands and savanna",
+46,
+46
+],
+[
+"Rival Terry",
+"Plains, open country, rare biomes and End Cities",
+55,
+55
+],
+[
+"Rocket Admins Archer & Ariana",
+"The Nether, badlands, wastelands and savanna",
+55,
+55
+],
+[
+"Boss Giovanni",
+"The Nether, badlands, wastelands and savanna",
+56,
+56
+],
+[
+"Leader Sabrina",
+"Saffron Gym",
+59,
+59
+],
+[
+"Trainer Brendan",
+"Plains, open country, rare biomes and underground",
+63,
+63
+],
+[
+"Leader Koga",
+"Fuchsia Gym",
+68,
+68
+],
+[
+"Trainer May",
+"Plains, open country, rare biomes and forests",
+73,
+73
+],
+[
+"Leader Blaine",
+"Cinnabar Gym",
+76,
+76
+],
+[
+"Rocket Admin Archer",
+"The Nether, End Cities, badlands, wastelands and savanna",
+79,
+79
+],
+[
+"Rocket Admin Ariana",
+"The Nether, End Cities, badlands, wastelands and savanna",
+79,
+79
+],
+[
+"Boss Giovanni",
+"The Nether, End Cities, badlands, wastelands and savanna",
+80,
+80
+],
+[
+"Leader Clair",
+"Blackthorn Gym",
+81,
+81
+],
+[
+"Rival Terry",
+"Plains, open country, rare biomes and End Cities",
+81,
+81
+],
+[
+"Trainer Brendan",
+"Plains, open country, rare biomes and underground",
+82,
+82
+],
+[
+"Elite Four Agatha",
+"The Kanto League, or spooky woods and swamps",
+85,
+85
+],
+[
+"Elite Four Bruno",
+"The Kanto League, or caves, plateaus and mountains",
+85,
+85
+],
+[
+"Elite Four Lance",
+"The Kanto League, or mountains and mountain peaks",
+85,
+85
+],
+[
+"Elite Four Lorelei",
+"The Kanto League, or cold places",
+85,
+85
+],
+[
+"Champion Terry",
+"The Kanto League, or End Cities and rare biomes",
+85,
+85
+]
+],
+"unbound": [
+[
+"Rival Wayne",
+"Plains, open country, rare biomes and End Cities",
+19,
+30
+],
+[
+"Leader Mirskle",
+"Forests, thick forest and swamps",
+21,
+30
+],
+[
+"Shadow Admin Marlon & Grunt",
+"The Nether, badlands, wastelands and savanna",
+28,
+30
+],
+[
+"Leader Vega",
+"The Nether, badlands, wastelands, savanna and Ancient Cities",
+27,
+30
+],
+[
+"Shadow Admin Ivory",
+"The Nether, badlands, wastelands and savanna",
+34,
+34
+],
+[
+"Boss Zeph",
+"The Nether, badlands, wastelands, savanna and Ancient Cities",
+33,
+34
+],
+[
+"Rival Wayne",
+"Plains, open country, rare biomes and End Cities",
+33,
+34
+],
+[
+"Leader Alice",
+"Hills, mountains and mountain peaks",
+33,
+34
+],
+[
+"Leader Mel",
+"Plains and open country",
+37,
+37
+],
+[
+"Shadow Admin Ivory & Grunt",
+"The Nether, badlands, wastelands and savanna",
+38,
+38
+],
+[
+"Successor Maxima",
+"Plains, open country, rare biomes and End Cities",
+41,
+41
+],
+[
+"Shadow Admin Marlon",
+"The Nether, badlands, wastelands, savanna and Ancient Cities",
+41,
+41
+],
+[
+"Rival Wayne",
+"Plains, open country, rare biomes and End Cities",
+47,
+47
+],
+[
+"Leader Galavan",
+"Plains and open country",
+46,
+47
+],
+[
+"Light of Ruin Vega",
+"Ancient Cities, desert pyramids, End Cities, jungle temples and Nether fortresses",
+47,
+47
+],
+[
+"Boss Zeph",
+"The Nether, badlands, wastelands and savanna",
+46,
+47
+],
+[
+"Ruin Leader Aklove",
+"Ancient Cities, desert pyramids, End Cities, jungle temples and Nether fortresses",
+53,
+53
+],
+[
+"Leader Big Mo",
+"Mountain peaks, hills and mountains",
+53,
+53
+],
+[
+"Leader Tessy",
+"Wetlands, water, rivers and beaches",
+58,
+58
+],
+[
+"Rival Wayne",
+"Plains, open country, rare biomes and End Cities",
+65,
+65
+],
+[
+"Ruin Admin Ivory",
+"Ancient Cities, desert pyramids, End Cities, jungle temples and Nether fortresses",
+62,
+65
+],
+[
+"Ruin Leader Aklove",
+"Ancient Cities, desert pyramids, End Cities, jungle temples and Nether fortresses",
+62,
+65
+],
+[
+"Ex-Shadow Admin Marlon",
+"Ancient Cities, desert pyramids, End Cities, jungle temples and Nether fortresses",
+62,
+65
+],
+[
+"Leader Benjamin",
+"Forests, jungles and thick forest",
+62,
+65
+],
+[
+"Elite Four Arabella",
+"Plains, open country and rivers",
+76,
+76
+],
+[
+"Elite Four Elias",
+"Swamps, spooky woods and Ancient Cities",
+76,
+76
+],
+[
+"Elite Four Moleman",
+"Mountains, mountain peaks and underground",
+76,
+76
+],
+[
+"Elite Four Penny",
+"Mountain peaks, End Cities and mountains",
+76,
+76
+],
+[
+"Champion Jax",
+"End Cities and rare biomes",
+76,
+76
+],
+[
+"Ruin Leader Aklove",
+"Ancient Cities and End Cities",
+84,
+84
+]
+]
+}
+}
