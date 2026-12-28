@@ -3,7 +3,7 @@
 Usage: python3 tools/trainers.py <unzipped rctmod jar> <unzipped Radical Gyms jar>
 START is initialLevelCap in the SERVER's config/rctmod-server.toml. Change it here when it changes there."""
 import json,glob,os,sys,functools
-START=30
+START=15
 R=sys.argv[1]+'/data/rctmod/'; J=lambda f:json.load(open(f))
 single={os.path.basename(f)[:-5]:J(f) for f in glob.glob(R+'mobs/trainers/single/*.json')}
 single.update({os.path.basename(f)[:-5]:J(f) for f in glob.glob(sys.argv[2]+'/data/rctmod/mobs/trainers/single/*.json')})
